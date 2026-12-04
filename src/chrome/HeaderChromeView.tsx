@@ -19,13 +19,10 @@ import type { ChromeCompanyInfo } from './chromeTypes';
  *      ningún link del header queda nunca "activo" (todos apuntan a
  *      otras páginas), así que omitirlo da exactamente el mismo
  *      resultado visual.
- *   2. El estado `scrolled` (fondo sólido al bajar): el canvas no
- *      dispara scroll de `window` (scrollea su propio contenedor
- *      interno), así que replicar ese listener no serviría de nada.
- *      Se deja SIEMPRE en su variante transparente — el estado real
- *      con el que carga el Home (header flotando sobre el banner),
- *      que es exactamente el contexto que más le sirve a quien edita
- *      el Banner principal.
+ *   2. El estado `scrolled`: el header es siempre blanco y al bajar
+ *      sólo suma una sombra. El canvas no dispara scroll de `window`
+ *      (scrollea su propio contenedor), así que se deja sin ella —
+ *      igual que se ve el sitio al cargar.
  *   3. El menú móvil a pantalla completa (drawer + focus trap): nunca
  *      se puede editar nada ahí adentro, así que ni se monta — el
  *      botón de hamburguesa queda como referencia visual, sin `onClick`
@@ -51,7 +48,10 @@ export interface HeaderChromeViewProps {
   Image: HostImageComponent;
 }
 
-const MAIN_LINKS = [{ href: '/propiedades', label: 'Propiedades' }];
+const MAIN_LINKS = [
+  { href: '/propiedades?tipo=venta', label: 'Comprar' },
+  { href: '/propiedades?tipo=alquiler', label: 'Alquilar' },
+];
 const HERRAMIENTAS_LINKS = [
   { href: '/calculadora-alquiler', label: 'Calculadora de ajuste de alquiler' },
   { href: '/calculadora-credito-uva', label: 'Simulador de crédito UVA' },

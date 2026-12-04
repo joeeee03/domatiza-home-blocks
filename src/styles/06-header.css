@@ -38,93 +38,24 @@
   height: var(--header-h);
   display: flex;
   align-items: center;
-  background: linear-gradient(to bottom, rgba(13, 55, 51, 0.85) 0%, rgba(13, 55, 51, 0.55) 60%, transparent 100%);
-  border-bottom: 1px solid transparent;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: background 320ms var(--header-ease), box-shadow 320ms var(--header-ease),
-    border-color 320ms var(--header-ease), backdrop-filter 320ms var(--header-ease);
+  /* Siempre blanco: un solo logo (el de color) sirve en todas las
+     páginas y en todo momento, el menú se lee igual sobre cualquier
+     foto y no hay salto de colores al bajar. Al bajar sólo se despega
+     del contenido con una sombra un poco más marcada. */
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 rgba(27, 37, 35, 0.03);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition: box-shadow 320ms var(--header-ease), border-color 320ms var(--header-ease);
 }
 
 .header.scrolled {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom-color: var(--color-border);
-  box-shadow: 0 1px 0 rgba(27, 37, 35, 0.04), 0 12px 24px -8px rgba(27, 37, 35, 0.12);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(27, 37, 35, 0.04), 0 10px 24px -10px rgba(27, 37, 35, 0.14);
 }
 
-.header::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-secondary-600), var(--color-accent-600));
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: opacity 320ms var(--header-ease), transform 500ms var(--header-ease);
-}
-
-.header.scrolled::before {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-.header:not(.scrolled) .nav-link,
-.header:not(.scrolled) .dropdown-toggle,
-.header:not(.scrolled) .header-whatsapp,
-.header:not(.scrolled) .header-phone {
-  color: #FFFFFF;
-}
-
-.header:not(.scrolled) .mobile-menu-toggle span {
-  background-color: #FFFFFF;
-}
-
-.header:not(.scrolled) .header-utils .btn-secondary {
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.75);
-}
-
-.header:not(.scrolled) .header-utils .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
-}
-
-.header:not(.scrolled) .header-whatsapp:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
-}
-
-.header:not(.scrolled) .header-phone:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
-}
-
-.header:not(.scrolled) {
-  border-bottom: none;
-}
-
-.header:not(.scrolled) .nav-link:hover,
-.header:not(.scrolled) .dropdown-toggle:hover {
-  color: var(--color-accent-600);
-}
-
-.header:not(.scrolled) .nav-link:hover::after {
-  background-color: var(--color-accent-600);
-}
-
-.header.scrolled .nav-link:hover,
-.header.scrolled .dropdown-toggle:hover {
+.header .nav-link:hover,
+.header .dropdown-toggle:hover {
   color: var(--color-secondary-600);
 }
 
@@ -132,34 +63,13 @@
   transform: scaleX(1);
 }
 
-.header.scrolled .nav-link.active {
+.header .nav-link.active {
   color: var(--color-secondary-600);
   font-weight: 600;
 }
 
-.header:not(.scrolled) .nav-link.active {
-  color: var(--color-accent-600);
-  font-weight: 600;
-}
-
-.header:not(.scrolled) .nav-link.active::after {
-  background-color: var(--color-accent-600);
-}
-
 body.mobile-menu-open .header {
-  background: var(--color-primary-700);
-  border-bottom-color: transparent;
   box-shadow: none;
-}
-
-body.mobile-menu-open .header::before {
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-body.mobile-menu-open .header .header-whatsapp,
-body.mobile-menu-open .header .header-phone {
-  color: #FFFFFF;
 }
 
 .mobile-menu-toggle {
@@ -180,24 +90,8 @@ body.mobile-menu-open .header .header-phone {
   .mobile-menu-toggle:hover {
     background-color: var(--color-primary-100);
   }
-
-  .header:not(.scrolled) .mobile-menu-toggle:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-  }
-
-  body.mobile-menu-open .header .mobile-menu-toggle:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-  }
 }
 
-body.mobile-menu-open .header .mobile-menu-toggle span {
-  background-color: #FFFFFF;
-}
-
-body.mobile-menu-open .header .header-utils .btn-secondary {
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.75);
-}
 
 .header > .container {
   width: 100%;
@@ -235,9 +129,8 @@ body.mobile-menu-open .header .header-utils .btn-secondary {
   font-size: 22px;
   line-height: 1.05;
   letter-spacing: 0.01em;
-  color: #FFFFFF;
+  color: var(--color-text-primary);
   white-space: nowrap;
-  transition: color 320ms var(--header-ease);
 }
 
 @media (min-width: 768px) {
@@ -256,14 +149,6 @@ body.mobile-menu-open .header .header-utils .btn-secondary {
   .logo-text {
     font-size: 28px;
   }
-}
-
-.header.scrolled .logo-text {
-  color: var(--color-text-primary);
-}
-
-body.mobile-menu-open .header .logo-text {
-  color: #FFFFFF;
 }
 
 .logo:hover {
@@ -541,7 +426,7 @@ body.mobile-menu-open .header .logo-text {
     transform 200ms var(--header-ease), box-shadow 200ms ease;
 }
 
-.header.scrolled .header-utils .btn-secondary:hover {
+.header .header-utils .btn-secondary:hover {
   background-color: var(--color-primary-100);
   border-color: var(--color-primary-600);
   transform: translateY(-2px);

@@ -2,7 +2,7 @@
    Services Section
    =================================== */
 .services {
-  background-color: var(--color-bg-page);
+  background-color: var(--color-bg-surface);
 }
 
 .services-grid {
