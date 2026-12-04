@@ -84,6 +84,9 @@
    la misma razón: tiene que ganar el cascade. */
 @import url('26-chrome-responsive.css');
 
+/* Acabado premium (botones, tarjetas, barra de confianza…): ver su encabezado. */
+@import url('27-acabado.css');
+
 /* Overlay del editor inline (Editable.tsx) — sólo clases nuevas
    (`.hb-editable-*`), nunca toca ni redefine ninguna clase de las 11
    vistas. Se importa último a propósito, para ganar la cascada frente

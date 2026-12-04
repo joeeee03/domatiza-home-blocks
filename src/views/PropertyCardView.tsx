@@ -236,7 +236,7 @@ export function PropertyCardView({
         </div>
         <div className="property-actions">
           <Link href={propertyHref} className="btn btn-secondary btn-sm">
-            Ver más
+            Ver detalles
           </Link>
           <a
             href={whatsappLink(waMessage, property.whatsappNumber)}

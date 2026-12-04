@@ -46,7 +46,7 @@ export function CoverageView({ text, locations, Link }: CoverageViewProps) {
           </ul>
         )}
         <div className="coverage-cta">
-          <Link href="/propiedades" className="btn btn-primary">
+          <Link href="/propiedades" className="btn btn-secondary">
             Ver catálogo de propiedades
           </Link>
         </div>

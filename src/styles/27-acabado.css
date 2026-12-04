@@ -1,0 +1,324 @@
+/* ===================================================================
+   Acabado — los detalles que separan un sitio "armado" de uno premium
+   ===================================================================
+   Va después de 23/26 (gana la cascada) y antes del overlay del
+   editor. Lo comparten el sitio público y el canvas del Editor de
+   página, así los dos se ven igual. Criterios:
+     - un solo botón lleno por bloque; el resto, contorno limpio;
+     - tarjetas planas con borde fino; sólo se levantan las que se
+       pueden tocar (propiedades, herramientas), y apenas;
+     - títulos de tarjeta a escala (22 px, no 28-36);
+     - nada de adornos que no informan (viñetas, rayitas, gradientes).
+   =================================================================== */
+
+/* ---- 1. Botones ---------------------------------------------------- */
+.btn {
+  font-size: 15px;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+.btn-primary:hover,
+.btn-whatsapp:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(27, 37, 35, 0.35);
+}
+.btn-primary:hover {
+  background-color: var(--color-secondary-700);
+}
+.btn-whatsapp:hover {
+  background-color: #1FBF5B;
+}
+
+/* Secundario: contorno, sin relleno verde agua. */
+.btn-secondary,
+.btn-secondary:active {
+  background-color: transparent;
+  color: var(--color-primary-600);
+  border: 1px solid rgba(20, 76, 70, 0.45);
+}
+.btn-secondary:hover {
+  background-color: var(--color-primary-100);
+  color: var(--color-primary-700);
+  border-color: var(--color-primary-600);
+  transform: none;
+  box-shadow: none;
+}
+.btn-secondary:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Sobre fondo oscuro (CTA final de la portada y del listado). */
+.final-cta .btn-secondary,
+.final-cta .btn-secondary:active {
+  background-color: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.final-cta .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* «Tasá tu propiedad» del header: botón lleno, es la acción del que
+   quiere vender (el resto del header es navegación). */
+.header .header-utils .btn-secondary {
+  background-color: var(--color-primary-600);
+  color: #FFFFFF;
+  border: 1px solid var(--color-primary-600);
+  min-width: 0;
+  padding-inline: 20px;
+}
+.header .header-utils .btn-secondary:hover {
+  background-color: var(--color-primary-700);
+  border-color: var(--color-primary-700);
+  color: #FFFFFF;
+  transform: none;
+  box-shadow: none;
+}
+.header-utils .btn-secondary::before {
+  display: none;
+}
+
+/* ---- 2. Header en el celular: el nombre al lado del isotipo --------- */
+@media (max-width: 767px) {
+  .header .logo-text {
+    display: inline-block;
+    font-size: 19px;
+    max-width: calc(100vw - 150px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header .logo {
+    min-width: 0;
+  }
+}
+
+/* ---- 3. Comprar / Alquilar: control segmentado ---------------------
+   Antes eran dos bloques grises separados. Ahora una sola pieza con la
+   opción elegida en blanco (portada y listado). */
+.search-toggle {
+  gap: 0;
+  padding: 4px;
+  background: var(--color-bg-alt);
+  border-radius: 10px;
+}
+.search-toggle-btn {
+  background: transparent;
+  border-radius: 7px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  padding-block: 10px;
+}
+.search-toggle-btn:hover {
+  color: var(--color-text-primary);
+}
+.search-toggle-btn.active {
+  background: var(--color-bg-surface);
+  color: var(--color-primary-600);
+  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.08), 0 1px 1px rgba(27, 37, 35, 0.04);
+}
+.search-toggle-btn.active:focus-visible {
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* Selects del buscador: flecha propia, borde fino, mismo alto que el botón. */
+.search-select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 48px;
+  border-width: 1px;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5250' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+.btn-search {
+  min-height: 48px;
+}
+.search-box {
+  box-shadow: 0 24px 48px -20px rgba(13, 55, 51, 0.45), 0 2px 6px rgba(13, 55, 51, 0.08);
+}
+
+/* ---- 4. Barra de confianza: datos, no botones ----------------------
+   Eran píldoras con borde que parecían botones (y no lo son). En el
+   celular ocupaban 4 filas enteras: ahora van de a dos. */
+.trust-bar {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+.trust-item {
+  width: auto;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.trust-item:hover {
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.trust-item-icon {
+  color: var(--color-secondary-600);
+}
+@media (max-width: 767px) {
+  .trust-bar {
+    padding-block: var(--space-6);
+  }
+  .trust-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-4);
+    align-items: start;
+  }
+  .trust-item {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--space-2);
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .trust-item-icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+}
+@media (min-width: 768px) {
+  .trust-items {
+    column-gap: var(--space-10);
+    row-gap: var(--space-3);
+  }
+}
+
+/* ---- 5. Tarjetas de propiedades ------------------------------------ */
+.property-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(27, 37, 35, 0.08);
+  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.04);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.property-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(27, 37, 35, 0.12);
+  box-shadow: 0 18px 36px -18px rgba(27, 37, 35, 0.28);
+}
+.property-card > .property-image,
+.property-card > a:first-child {
+  flex-shrink: 0;
+}
+.property-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+/* Los botones siempre al pie, alineados entre tarjetas vecinas. */
+.property-actions {
+  margin-top: auto;
+  flex-direction: row;
+  gap: var(--space-2);
+}
+.property-actions .btn {
+  height: 44px;
+  min-width: 0;
+  width: auto;
+}
+.property-actions .btn-secondary {
+  flex: 1 1 auto;
+}
+/* WhatsApp: un ícono cuadrado, no medio ancho de la tarjeta en verde. */
+.property-actions .btn-whatsapp {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 0;
+}
+/* «Destacada» discreto; y en la sección «Destacadas» no hace falta. */
+.property-featured-tag {
+  padding: 4px 10px 4px 8px;
+  background: var(--color-accent-100);
+  border: none;
+  box-shadow: none;
+  font-weight: 600;
+}
+.properties-grid--featured .property-featured-tag {
+  display: none;
+}
+.property-specs {
+  margin-bottom: var(--space-5, 20px);
+}
+
+/* ---- 6. ¿Por qué elegirnos?, Herramientas, Testimonios -------------- */
+.why-card,
+.tool-card,
+.testimonial-card {
+  border: 1px solid rgba(27, 37, 35, 0.08);
+  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.04);
+}
+.why-card {
+  padding: var(--space-8) var(--space-6);
+}
+/* No se pueden tocar: no se levantan. */
+.why-card:hover,
+.why-card:active,
+.testimonial-card:hover {
+  transform: none;
+  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.04);
+}
+.why-card h3,
+.tool-card h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.why-icon,
+.tool-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+.tool-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 76, 70, 0.35);
+  box-shadow: 0 18px 36px -20px rgba(27, 37, 35, 0.3);
+}
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tool-card p {
+  flex: 1 1 auto;
+}
+
+/* Testimonios: texto recto (la cursiva larga cansa y se ve casera),
+   comillas tipográficas. */
+.testimonial-text {
+  font-style: normal;
+  color: var(--color-text-primary);
+  font-size: 16px;
+}
+.testimonial-quote::before {
+  content: '\201C';
+}
+.testimonial-quote::after {
+  content: '\201D';
+}
+
+/* ---- 7. Pie -------------------------------------------------------- */
+.footer-nav a::before {
+  display: none;
+}
+.footer-nav a:hover {
+  transform: none;
+}
+.footer::before {
+  height: 2px;
+  opacity: 0.8;
+}

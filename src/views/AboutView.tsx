@@ -47,7 +47,7 @@ export function AboutView({ title, paragraphs, imageUrl, companyName, Link, Imag
                 }}
               />
             ))}
-            <Link href="/nosotros" className="btn btn-primary">
+            <Link href="/nosotros" className="btn btn-secondary">
               Conocé a todo el equipo
             </Link>
           </div>
