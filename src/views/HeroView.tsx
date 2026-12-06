@@ -44,7 +44,7 @@ export function HeroView({ title, subtitle, imageUrl, Link, propertyTypes, locat
         style={
           imageUrl
             ? {
-                background: `linear-gradient(180deg, rgba(13, 55, 51, 0.78) 0%, rgba(13, 55, 51, 0.65) 40%, rgba(13, 55, 51, 0.72) 100%), url('${imageUrl}') center/cover no-repeat`,
+                background: `linear-gradient(180deg, color-mix(in srgb, var(--color-primary-700) 78%, transparent) 0%, color-mix(in srgb, var(--color-primary-700) 65%, transparent) 40%, color-mix(in srgb, var(--color-primary-700) 72%, transparent) 100%), url('${imageUrl}') center/cover no-repeat`,
               }
             : undefined
         }

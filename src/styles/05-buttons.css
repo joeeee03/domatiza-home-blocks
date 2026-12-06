@@ -64,7 +64,7 @@ a:focus:not(:focus-visible) {
   background-color: var(--color-secondary-600);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(162, 71, 37, 0.25), 0 2px 4px rgba(27, 37, 35, 0.08);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--color-secondary-600) 25%, transparent), 0 2px 4px rgba(27, 37, 35, 0.08);
 }
 
 .btn-primary:active {
@@ -85,7 +85,7 @@ a:focus:not(:focus-visible) {
   color: var(--color-primary-600);
   border-color: var(--color-primary-600);
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(20, 76, 70, 0.20), 0 2px 4px rgba(27, 37, 35, 0.08);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--color-primary-600) 20%, transparent), 0 2px 4px rgba(27, 37, 35, 0.08);
 }
 
 .btn-secondary:active {

@@ -537,7 +537,7 @@ body.mobile-menu-open .header {
   position: fixed;
   inset: 0;
   z-index: 998;
-  background-color: rgba(13, 55, 51, 0.28);
+  background-color: color-mix(in srgb, var(--color-primary-700) 28%, transparent);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   opacity: 0;

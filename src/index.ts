@@ -46,4 +46,4 @@ export * from './views/PropertyCardRevealView';
 export * from './views/PropertyCardView';
 export * from './views/FeaturedPropertiesView';
 export * from './views/BlogPostCardView';
-export * from './views/BlogPreviewView';
+export * from './views/BlogPreviewView';export * from './theme/palettes';
