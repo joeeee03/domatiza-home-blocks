@@ -39,7 +39,7 @@ export function CoverageView({ text, locations, Link }: CoverageViewProps) {
         {locations.length > 0 && (
           <ul className="coverage-list">
             {locations.map((location) => (
-              <li key={location.value}>
+              <li key={location.value || location.label}>
                 <MapPin aria-hidden="true" /> {location.label}
               </li>
             ))}

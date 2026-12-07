@@ -86,6 +86,7 @@
 
 /* Acabado premium (botones, tarjetas, barra de confianza…): ver su encabezado. */
 @import url('27-acabado.css');
+@import url('28-marca.css');
 
 /* Overlay del editor inline (Editable.tsx) — sólo clases nuevas
    (`.hb-editable-*`), nunca toca ni redefine ninguna clase de las 11

@@ -1,12 +1,15 @@
 import type { HostLinkComponent, HostImageComponent } from '../host/hostTypes';
 import { EditableText, EditableImageSlot } from '../editor/Editable';
 import { useHomeBlocksEditor } from '../editor/EditorContext';
+import { BrandPanel } from './BrandMark';
 
 export interface AboutViewProps {
   title: string;
   paragraphs: string[];
   imageUrl: string | null;
   companyName: string;
+  /** «Ciudad, provincia» de la inmobiliaria: va en el panel de marca mientras no haya foto. */
+  place?: string | null;
   Link: HostLinkComponent;
   Image: HostImageComponent;
 }
@@ -22,7 +25,7 @@ export interface AboutViewProps {
  * `onCommit` más abajo. La imagen usa `EditableImageSlot` porque viaja
  * por el componente `Image` de la capa de host, que no acepta hijos.
  */
-export function AboutView({ title, paragraphs, imageUrl, companyName, Link, Image }: AboutViewProps) {
+export function AboutView({ title, paragraphs, imageUrl, companyName, place, Link, Image }: AboutViewProps) {
   const editor = useHomeBlocksEditor();
 
   return (
@@ -58,12 +61,12 @@ export function AboutView({ title, paragraphs, imageUrl, companyName, Link, Imag
               hasImage={!!imageUrl}
               wrapperStyle={{ display: 'block', width: '100%', height: '100%' }}
             >
-              <Image
-                src={imageUrl ?? '/images/imagen-local.jpg'}
-                alt={`Equipo de ${companyName}`}
-                width={640}
-                height={480}
-              />
+              {/* Sin foto todavía: el panel con la marca, nunca una imagen ajena o rota. */}
+              {imageUrl ? (
+                <Image src={imageUrl} alt={`Equipo de ${companyName}`} width={640} height={480} />
+              ) : (
+                <BrandPanel companyName={companyName} place={place} />
+              )}
             </EditableImageSlot>
           </div>
         </div>

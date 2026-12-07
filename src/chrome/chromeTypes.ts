@@ -50,4 +50,6 @@ export interface ChromeCompanyInfo {
   facebookUrl: string | null;
   horarios: HorarioRango[];
   logoUrl: string | null;
+  /** Colegio donde están matriculados los corredores. Vacío = no se menciona matrícula. */
+  colegioMatricula?: string | null;
 }

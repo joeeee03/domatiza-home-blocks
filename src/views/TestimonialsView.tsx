@@ -1,6 +1,7 @@
   import type { HostImageComponent } from '../host/hostTypes';
   import { EditableRating, EditableText, EditableImageSlot } from '../editor/Editable';
   import { useHomeBlocksEditor } from '../editor/EditorContext';
+  import { BrandMonogram } from './BrandMark';
 
   export interface TestimonialsViewItem {
     id: string;
@@ -75,13 +76,12 @@
                       compact
                       wrapperStyle={{ display: 'inline-flex', flexShrink: 0, borderRadius: '9999px', overflow: 'hidden' }}
                     >
-                      <Image
-                        src={testimonial.photoUrl || '/images/property-placeholder.svg'}
-                        alt=""
-                        className="author-avatar"
-                        width={48}
-                        height={48}
-                      />
+                      {testimonial.photoUrl ? (
+                        <Image src={testimonial.photoUrl} alt="" className="author-avatar" width={48} height={48} />
+                      ) : (
+                        // Sin foto: sus iniciales, en vez de una imagen de casa como cara.
+                        <BrandMonogram companyName={testimonial.name || '•'} className="author-avatar is-round" />
+                      )}
                     </EditableImageSlot>
                     <div className="testimonial-author-info">
                       <EditableText

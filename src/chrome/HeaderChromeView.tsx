@@ -3,6 +3,7 @@ import type { HostLinkComponent, HostImageComponent } from '../host/hostTypes';
 import { whatsappLink } from '../lib/whatsappLink';
 import { useHomeBlocksEditor } from '../editor/EditorContext';
 import type { ChromeCompanyInfo } from './chromeTypes';
+import { BrandMonogram } from '../views/BrandMark';
 
 /**
  * "Chrome" no editable del Header — puerto visual (NO funcional) de
@@ -79,7 +80,7 @@ export function HeaderChromeView({ companyInfo, Link, Image }: HeaderChromeViewP
               {companyInfo.logoUrl ? (
                 <Image src={companyInfo.logoUrl} className="logo-img" alt="" width={180} height={180} />
               ) : (
-                <Image src="/images/logo-principal.svg" className="logo-img" alt="" width={180} height={180} />
+                <BrandMonogram companyName={companyInfo.companyName} />
               )}
             </span>
             <span className="logo-text">{companyInfo.companyName}</span>

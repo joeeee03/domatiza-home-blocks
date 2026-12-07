@@ -3,6 +3,7 @@ import type { HostLinkComponent, HostImageComponent } from '../host/hostTypes';
 import { whatsappLink } from '../lib/whatsappLink';
 import { useHomeBlocksEditor } from '../editor/EditorContext';
 import type { ChromeCompanyInfo, HorarioRango } from './chromeTypes';
+import { BrandMonogram } from '../views/BrandMark';
 
 /**
  * "Chrome" no editable del Footer — puerto visual de
@@ -109,7 +110,7 @@ export function FooterChromeView({ companyInfo, Link, Image }: FooterChromeViewP
               {companyInfo.logoUrl ? (
                 <Image src={companyInfo.logoUrl} alt="" className="footer-logo" width={160} height={160} />
               ) : (
-                <Image src="/images/logo-principal.svg" alt="" className="footer-logo" width={160} height={160} />
+                <BrandMonogram companyName={companyInfo.companyName} onDark className="footer-logo" />
               )}
               <span className="footer-logo-text">{companyInfo.companyName}</span>
             </Link>
@@ -213,6 +214,7 @@ export function FooterChromeView({ companyInfo, Link, Image }: FooterChromeViewP
         <div className="footer-bottom">
           <p>
             © {new Date().getFullYear()} {companyInfo.companyName}. Todos los derechos reservados.
+            {companyInfo.colegioMatricula && ` Corredores matriculados en ${companyInfo.colegioMatricula}.`}
           </p>
         </div>
       </div>

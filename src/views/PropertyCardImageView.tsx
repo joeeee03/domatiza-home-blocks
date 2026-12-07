@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { HostLinkComponent, HostImageComponent } from '../host/hostTypes';
+import { PROPERTY_PLACEHOLDER_SRC } from '../lib/placeholders';
 
 interface PropertyCardImageViewProps {
   images: string[];
@@ -149,7 +150,7 @@ export function PropertyCardImageView({
   const [index, setIndex] = useState(0);
   const hasMultipleImages = images.length > 1;
   const total = images.length;
-  const currentImage = images[index] ?? images[0] ?? '/images/property-placeholder.svg';
+  const currentImage = images[index] ?? images[0] ?? PROPERTY_PLACEHOLDER_SRC;
   const prevImage = hasMultipleImages ? images[(index - 1 + total) % total] ?? currentImage : currentImage;
   const nextImage = hasMultipleImages ? images[(index + 1) % total] ?? currentImage : currentImage;
 
