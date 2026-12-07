@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { Search } from 'lucide-react';
+import { useState, useTransition, type FormEvent } from 'react';
+import { LoaderCircle, Search } from 'lucide-react';
 import { useHostSearchNavigate } from '../host/HostComponentsContext';
 
 /**
@@ -89,6 +89,10 @@ export function SearchFormView({ propertyTypes, locations }: SearchFormViewProps
   const [operation, setOperation] = useState<'venta' | 'alquiler'>('venta');
   const [propertyType, setPropertyType] = useState('');
   const [location, setLocation] = useState('');
+  // Mientras el sitio pasa a /propiedades el botón muestra un giro en vez
+  // de la lupa: el toque tuvo respuesta en el acto, aunque la red tarde.
+  // En el Editor de página (admin) `navigate` no hace nada y esto nunca se ve.
+  const [isSearching, startSearch] = useTransition();
 
   const typeOptions = propertyTypes && propertyTypes.length > 0 ? propertyTypes : FALLBACK_PROPERTY_TYPES;
   const locationOptions = locations ?? [];
@@ -103,7 +107,7 @@ export function SearchFormView({ propertyTypes, locations }: SearchFormViewProps
     params.set('tipo', operation);
     if (propertyType) params.set('tipoPropiedad', propertyType);
     if (location) params.set('localidad', location);
-    navigate(`/propiedades?${params.toString()}`);
+    startSearch(() => navigate(`/propiedades?${params.toString()}`));
   }
 
   return (
@@ -158,8 +162,16 @@ export function SearchFormView({ propertyTypes, locations }: SearchFormViewProps
               ))}
             </select>
           </div>
-          <button type="submit" className="btn btn-primary btn-search">
-            <Search aria-hidden="true" size={18} />
+          <button
+            type="submit"
+            className={`btn btn-primary btn-search${isSearching ? ' is-pending' : ''}`}
+            aria-busy={isSearching || undefined}
+          >
+            {isSearching ? (
+              <LoaderCircle aria-hidden="true" size={18} className="btn-spinner" />
+            ) : (
+              <Search aria-hidden="true" size={18} />
+            )}
             Buscar propiedades
           </button>
         </div>

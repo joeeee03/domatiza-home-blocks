@@ -162,11 +162,16 @@ blockquote {
   transform: translateY(-4px);
   box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-text-primary) 30%, transparent);
 }
-.property-image-link img {
+/* Zoom lento al pasar el mouse. Se agranda el MARCO de la foto
+   (.property-image-link, que ya recorta con overflow:hidden), nunca las
+   <img>: el carrusel tiene la foto anterior y la siguiente esperando a
+   los costados, y si se agrandan ellas, un borde de la vecina se mete en
+   el recuadro como una solapa (ver el BUGFIX v3 de 12-featured.css). */
+.property-image-link {
   transition: transform 900ms var(--ease-out);
 }
 @media (hover: hover) {
-  .property-card:hover .property-image-link img {
+  .property-card:hover .property-image-link {
     transform: scale(1.045);
   }
 }
@@ -309,12 +314,31 @@ blockquote {
 @media (prefers-reduced-motion: reduce) {
   .property-card,
   .property-card:hover,
-  .property-image-link img,
+  .property-image-link,
   .hero-cta-link svg {
     transition: none;
     transform: none;
   }
-  .property-card:hover .property-image-link img {
+  .property-card:hover .property-image-link {
     transform: none;
+  }
+}
+
+/* ---- 9. Botón que está trabajando (buscador del inicio) ------------- */
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.btn-spinner {
+  animation: btn-spin 0.8s linear infinite;
+}
+.btn.is-pending {
+  cursor: progress;
+  filter: saturate(0.92) brightness(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-spinner {
+    animation-duration: 2.4s;
   }
 }
