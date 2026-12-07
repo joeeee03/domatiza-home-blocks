@@ -64,7 +64,7 @@ a:focus:not(:focus-visible) {
   background-color: var(--color-secondary-600);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px color-mix(in srgb, var(--color-secondary-600) 25%, transparent), 0 2px 4px rgba(27, 37, 35, 0.08);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--color-secondary-600) 25%, transparent), 0 2px 4px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
 }
 
 .btn-primary:active {
@@ -85,7 +85,7 @@ a:focus:not(:focus-visible) {
   color: var(--color-primary-600);
   border-color: var(--color-primary-600);
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px color-mix(in srgb, var(--color-primary-600) 20%, transparent), 0 2px 4px rgba(27, 37, 35, 0.08);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--color-primary-600) 20%, transparent), 0 2px 4px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
 }
 
 .btn-secondary:active {
@@ -106,7 +106,7 @@ a:focus:not(:focus-visible) {
   background-color: var(--color-primary-100);
   border-color: var(--color-primary-600);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(27, 37, 35, 0.12);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 /* Asegurar que ambos botones tengan el mismo tamaño */
@@ -136,7 +136,7 @@ a:focus:not(:focus-visible) {
   background-color: #25D366;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(37, 211, 102, 0.30), 0 2px 4px rgba(27, 37, 35, 0.08);
+  box-shadow: 0 8px 16px rgba(37, 211, 102, 0.30), 0 2px 4px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
 }
 
 .btn-whatsapp:active {

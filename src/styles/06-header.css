@@ -44,14 +44,14 @@
      del contenido con una sombra un poco más marcada. */
   background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 1px 0 rgba(27, 37, 35, 0.03);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text-primary) 3%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   transition: box-shadow 320ms var(--header-ease), border-color 320ms var(--header-ease);
 }
 
 .header.scrolled {
-  box-shadow: 0 1px 0 rgba(27, 37, 35, 0.04), 0 10px 24px -10px rgba(27, 37, 35, 0.14);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text-primary) 4%, transparent), 0 10px 24px -10px color-mix(in srgb, var(--color-text-primary) 14%, transparent);
 }
 
 .header .nav-link:hover,
@@ -401,14 +401,14 @@ body.mobile-menu-open .header {
   background-color: var(--color-primary-100);
   color: var(--color-secondary-600);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(27, 37, 35, 0.12);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .header-phone:hover {
   background-color: var(--color-primary-100);
   color: var(--color-secondary-600);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(27, 37, 35, 0.12);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .header-whatsapp:active,
@@ -430,7 +430,7 @@ body.mobile-menu-open .header {
   background-color: var(--color-primary-100);
   border-color: var(--color-primary-600);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(27, 37, 35, 0.12);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .header-utils .btn-secondary::before {
@@ -558,9 +558,9 @@ body.mobile-menu-open .header {
      exactamente con el padding del texto. */
   --mm-pad-x: var(--space-6);
   --mm-sub-indent: var(--space-4);
-  --mm-line: rgba(27, 37, 35, 0.08);
+  --mm-line: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
   --mm-row-h: 54px;
-  --mm-press: rgba(27, 37, 35, 0.035);
+  --mm-press: color-mix(in srgb, var(--color-text-primary) 3.5%, transparent);
 
   position: fixed;
   top: 76px;
@@ -568,7 +568,7 @@ body.mobile-menu-open .header {
   right: 0;
   z-index: 999;
   background-color: var(--color-bg-surface);
-  box-shadow: 0 18px 40px -14px rgba(27, 37, 35, 0.28);
+  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--color-text-primary) 28%, transparent);
   max-height: calc(100vh - 76px);
   max-height: calc(100dvh - 76px);
   overflow-y: auto;
@@ -687,7 +687,7 @@ body.mobile-menu-open .header {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
-  text-decoration-color: rgba(27, 37, 35, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--color-text-primary) 35%, transparent);
 }
 */
 
@@ -738,7 +738,7 @@ body.mobile-menu-open .header {
   border-radius: 0;
   -webkit-appearance: none;
   appearance: none;
-  color: rgba(27, 37, 35, 0.45);
+  color: color-mix(in srgb, var(--color-text-primary) 45%, transparent);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: color 200ms ease;

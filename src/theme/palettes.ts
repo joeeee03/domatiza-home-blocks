@@ -32,8 +32,15 @@
  *   neutros   — fondos, bordes y texto, teñidos apenas hacia la marca.
  *
  * Los ids se guardan en la base (company_info.site_palette): no cambiar
- * ni borrar uno existente; se pueden agregar nuevos.
+ * ni borrar uno existente; se pueden agregar nuevos. Además de estas, hay
+ * paletas de color propio (`color-rrggbb`, ver brandPalette.ts).
  */
+
+import { brandPaletteFromId, isBrandPaletteId } from './brandPalette';
+import { hexToOklab, type Lab } from './colorMath';
+
+export { buildBrandPalette, brandPaletteFromId, brandPaletteOptions, isBrandPaletteId, paletteContrastIssues, type BrandPaletteVariant } from './brandPalette';
+export { contrastRatio, hexToOklab, hexToOklch, isHexColor, oklabChroma, oklchToHex } from './colorMath';
 
 export type SitePaletteId =
   | 'verde-rio'
@@ -100,8 +107,11 @@ export interface SitePaletteColors {
   'text-primary': string;
 }
 
+/** Paleta de color propio: `color-` + el color en hex (y `-grafito` para la variante con gris oscuro). */
+export type BrandPaletteId = `color-${string}`;
+
 export interface SitePalette {
-  id: SitePaletteId;
+  id: SitePaletteId | BrandPaletteId;
   name: string;
   /** Una línea para el selector: qué transmite. */
   description: string;
@@ -647,10 +657,16 @@ export function isSitePaletteId(value: unknown): value is SitePaletteId {
   return typeof value === 'string' && SITE_PALETTES.some((p) => p.id === value);
 }
 
-/** La paleta pedida, o la de siempre si el valor no existe (dato viejo, vacío o mal escrito). */
+/** Una paleta armada o una de color propio: lo que se puede guardar. */
+export function isValidSitePaletteId(value: unknown): boolean {
+  return isSitePaletteId(value) || isBrandPaletteId(value);
+}
+
+/** La paleta pedida (armada o de color propio), o la de siempre si el valor no existe (dato viejo, vacío o mal escrito). */
 export function getSitePalette(id: string | null | undefined): SitePalette {
   return (
     SITE_PALETTES.find((p) => p.id === id) ??
+    brandPaletteFromId(id) ??
     SITE_PALETTES.find((p) => p.id === DEFAULT_SITE_PALETTE) ??
     (SITE_PALETTES[0] as SitePalette)
   );
@@ -692,26 +708,6 @@ export interface LogoColor {
   weight: number;
 }
 
-type Lab = [number, number, number];
-
-const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-
-export function hexToOklab(hex: string): Lab {
-  const n = hex.replace('#', '');
-  const [r, g, b] = [0, 2, 4].map((i) => toLinear(parseInt(n.slice(i, i + 2), 16) / 255)) as Lab;
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  return [
-    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
-  ];
-}
-
-/** Croma OKLCH: ~0 en grises y negros, > 0,035 en colores con tinte (un marrón ya cuenta). */
-export const oklabChroma = ([, a, b]: Lab) => Math.hypot(a, b);
-
 const CHROMATIC = 0.035;
 
 function distance(x: Lab, y: Lab) {
@@ -729,7 +725,7 @@ export function suggestSitePalettes(logo: readonly LogoColor[], count = 3): Site
     .filter((c) => c.weight > 0 && /^#[0-9a-f]{6}$/i.test(c.hex))
     .map((c) => {
       const lab = hexToOklab(c.hex);
-      const chromatic = oklabChroma(lab) >= CHROMATIC;
+      const chromatic = Math.hypot(lab[1], lab[2]) >= CHROMATIC;
       return { lab, chromatic, weight: c.weight * (chromatic ? 2 : 1) };
     });
   if (!colors.length) return [];

@@ -20,7 +20,7 @@
 .btn-primary:hover,
 .btn-whatsapp:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px -6px rgba(27, 37, 35, 0.35);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-text-primary) 35%, transparent);
 }
 .btn-primary:hover {
   background-color: var(--color-secondary-700);
@@ -117,7 +117,7 @@
 .search-toggle-btn.active {
   background: var(--color-bg-surface);
   color: var(--color-primary-600);
-  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.08), 0 1px 1px rgba(27, 37, 35, 0.04);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text-primary) 8%, transparent), 0 1px 1px color-mix(in srgb, var(--color-text-primary) 4%, transparent);
 }
 .search-toggle-btn.active:focus-visible {
   box-shadow: var(--shadow-focus-ring);
@@ -202,14 +202,14 @@
 .property-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(27, 37, 35, 0.08);
-  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.04);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text-primary) 4%, transparent);
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 .property-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(27, 37, 35, 0.12);
-  box-shadow: 0 18px 36px -18px rgba(27, 37, 35, 0.28);
+  border-color: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--color-text-primary) 28%, transparent);
 }
 .property-card > .property-image,
 .property-card > a:first-child {
@@ -259,8 +259,8 @@
 .why-card,
 .tool-card,
 .testimonial-card {
-  border: 1px solid rgba(27, 37, 35, 0.08);
-  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.04);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text-primary) 4%, transparent);
 }
 .why-card {
   padding: var(--space-8) var(--space-6);
@@ -270,7 +270,7 @@
 .why-card:active,
 .testimonial-card:hover {
   transform: none;
-  box-shadow: 0 1px 2px rgba(27, 37, 35, 0.04);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text-primary) 4%, transparent);
 }
 .why-card h3,
 .tool-card h3 {
@@ -286,7 +286,7 @@
 .tool-card:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--color-primary-600) 35%, transparent);
-  box-shadow: 0 18px 36px -20px rgba(27, 37, 35, 0.3);
+  box-shadow: 0 18px 36px -20px color-mix(in srgb, var(--color-text-primary) 30%, transparent);
 }
 .tool-card {
   display: flex;
