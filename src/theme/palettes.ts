@@ -39,7 +39,7 @@
 import { brandPaletteFromId, isBrandPaletteId } from './brandPalette';
 import { hexToOklab, type Lab } from './colorMath';
 
-export { buildBrandPalette, brandPaletteFromId, brandPaletteOptions, isBrandPaletteId, paletteContrastIssues, type BrandPaletteVariant } from './brandPalette';
+export { buildBrandPalette, brandPaletteFromId, brandPaletteOptions, colorNameEs, isBrandPaletteId, paletteContrastIssues, type BrandPaletteVariant } from './brandPalette';
 export { contrastRatio, hexToOklab, hexToOklch, isHexColor, oklabChroma, oklchToHex } from './colorMath';
 
 export type SitePaletteId =
@@ -48,22 +48,29 @@ export type SitePaletteId =
   | 'monocromo'
   | 'pizarra'
   | 'negro-amarillo'
+  | 'negro-dorado'
   | 'azul-marino'
   | 'azul-dorado'
   | 'azul-rojo'
   | 'azul-amarillo'
+  | 'grafito-azul'
   | 'celeste'
   | 'petroleo'
   | 'turquesa'
+  | 'grafito-turquesa'
   | 'esmeralda'
+  | 'negro-esmeralda'
   | 'verde-lima'
   | 'oliva'
   | 'rojo'
   | 'bordo'
   | 'naranja'
+  | 'noche-naranja'
   | 'tierra'
   | 'violeta'
+  | 'negro-violeta'
   | 'fucsia'
+  | 'noche-fucsia'
   | 'ciruela';
 
 /** Familias por el color del logo: sirven para filtrar el selector. */
@@ -244,6 +251,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
     },
   },
   {
+    id: 'negro-dorado',
+    name: 'Negro y dorado',
+    description: 'De lujo y sobria: negro profundo con botones bronce.',
+    families: ['amarillos', 'neutros'],
+    colors: {
+      'primary-900': '#040404',
+      'primary-700': '#0B0B0B',
+      'primary-600': '#171717',
+      'primary-100': '#F0F0F0',
+      'secondary-700': '#6A4C0F',
+      'secondary-600': '#846427',
+      'secondary-500': '#9B7A3E',
+      'secondary-100': '#F9F1E4',
+      'accent-600': '#B8975A',
+      'accent-100': '#FBF2E3',
+      'bg-page': '#F7F7F6',
+      'bg-alt': '#ECEBEA',
+      border: '#DCDBDA',
+      'border-strong': '#8D8C8A',
+      'text-secondary': '#514F4D',
+      'text-primary': '#201E1B',
+    },
+  },
+  {
     id: 'azul-marino',
     name: 'Azul marino y coral',
     description: 'Seria y confiable, con un toque cálido en los botones.',
@@ -340,6 +371,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
     },
   },
   {
+    id: 'grafito-azul',
+    name: 'Grafito y azul',
+    description: 'Moderna y confiable: base grafito con botones azules.',
+    families: ['azules', 'neutros'],
+    colors: {
+      'primary-900': '#0E1014',
+      'primary-700': '#181A1E',
+      'primary-600': '#25272C',
+      'primary-100': '#EFF0F1',
+      'secondary-700': '#063FA8',
+      'secondary-600': '#1D58C9',
+      'secondary-500': '#3470E3',
+      'secondary-100': '#ECF3FF',
+      'accent-600': '#E2B04A',
+      'accent-100': '#FBF3E0',
+      'bg-page': '#F6F7F8',
+      'bg-alt': '#EBECEE',
+      border: '#DADBDD',
+      'border-strong': '#8A8C8F',
+      'text-secondary': '#4E5053',
+      'text-primary': '#1C1E22',
+    },
+  },
+  {
     id: 'celeste',
     name: 'Celeste y azul',
     description: 'Fresca y clara, para marcas celestes.',
@@ -412,6 +467,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
     },
   },
   {
+    id: 'grafito-turquesa',
+    name: 'Grafito y turquesa',
+    description: 'Actual y fresca, con el turquesa en cada botón.',
+    families: ['turquesas', 'neutros'],
+    colors: {
+      'primary-900': '#0E1014',
+      'primary-700': '#181A1E',
+      'primary-600': '#25272C',
+      'primary-100': '#EFF0F1',
+      'secondary-700': '#016067',
+      'secondary-600': '#017B84',
+      'secondary-500': '#2D929B',
+      'secondary-100': '#E4F7F9',
+      'accent-600': '#E2B04A',
+      'accent-100': '#FBF3E0',
+      'bg-page': '#F6F7F8',
+      'bg-alt': '#EBECEE',
+      border: '#DADBDD',
+      'border-strong': '#8A8C8F',
+      'text-secondary': '#4E5053',
+      'text-primary': '#1C1E22',
+    },
+  },
+  {
     id: 'esmeralda',
     name: 'Verde esmeralda',
     description: 'Vital y prolija, con detalles dorados.',
@@ -433,6 +512,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
       'border-strong': '#89918D',
       'text-secondary': '#4A544F',
       'text-primary': '#16211C',
+    },
+  },
+  {
+    id: 'negro-esmeralda',
+    name: 'Negro y esmeralda',
+    description: 'Elegante y natural: verde esmeralda sobre negro.',
+    families: ['verdes', 'neutros'],
+    colors: {
+      'primary-900': '#040404',
+      'primary-700': '#0B0B0B',
+      'primary-600': '#171717',
+      'primary-100': '#F0F0F0',
+      'secondary-700': '#045A3E',
+      'secondary-600': '#0A7552',
+      'secondary-500': '#2E8C67',
+      'secondary-100': '#E5F8EE',
+      'accent-600': '#E2B04A',
+      'accent-100': '#FBF3E0',
+      'bg-page': '#F7F7F6',
+      'bg-alt': '#ECEBEA',
+      border: '#DCDBDA',
+      'border-strong': '#8D8C8A',
+      'text-secondary': '#514F4D',
+      'text-primary': '#201E1B',
     },
   },
   {
@@ -556,6 +659,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
     },
   },
   {
+    id: 'noche-naranja',
+    name: 'Azul noche y naranja',
+    description: 'Enérgica y cálida, con contraste de complementarios.',
+    families: ['naranjas', 'azules'],
+    colors: {
+      'primary-900': '#030D21',
+      'primary-700': '#09172E',
+      'primary-600': '#14243F',
+      'primary-100': '#EBF0F9',
+      'secondary-700': '#903601',
+      'secondary-600': '#B64600',
+      'secondary-500': '#D05E27',
+      'secondary-100': '#FFEFE8',
+      'accent-600': '#E2B04A',
+      'accent-100': '#FBF3E0',
+      'bg-page': '#F5F7F9',
+      'bg-alt': '#E9ECEF',
+      border: '#D8DCE0',
+      'border-strong': '#888D92',
+      'text-secondary': '#4B5056',
+      'text-primary': '#191F25',
+    },
+  },
+  {
     id: 'tierra',
     name: 'Chocolate y caramelo',
     description: 'Cálida y artesanal, como la madera.',
@@ -604,6 +731,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
     },
   },
   {
+    id: 'negro-violeta',
+    name: 'Negro y violeta',
+    description: 'Distinta y con carácter: violeta intenso sobre negro.',
+    families: ['violetas', 'neutros'],
+    colors: {
+      'primary-900': '#040404',
+      'primary-700': '#0B0B0B',
+      'primary-600': '#171717',
+      'primary-100': '#F0F0F0',
+      'secondary-700': '#5313A3',
+      'secondary-600': '#6A31C4',
+      'secondary-500': '#7F4BDE',
+      'secondary-100': '#F3F0FF',
+      'accent-600': '#E2B04A',
+      'accent-100': '#FBF3E0',
+      'bg-page': '#F7F7F6',
+      'bg-alt': '#ECEBEA',
+      border: '#DCDBDA',
+      'border-strong': '#8D8C8A',
+      'text-secondary': '#514F4D',
+      'text-primary': '#201E1B',
+    },
+  },
+  {
     id: 'fucsia',
     name: 'Fucsia y grafito',
     description: 'Audaz y moderna, para marcas fucsia o rosas.',
@@ -625,6 +776,30 @@ export const SITE_PALETTES: readonly SitePalette[] = [
       'border-strong': '#938D92',
       'text-secondary': '#554F54',
       'text-primary': '#221B22',
+    },
+  },
+  {
+    id: 'noche-fucsia',
+    name: 'Azul noche y fucsia',
+    description: 'Audaz y moderna, para marcas que se animan.',
+    families: ['violetas', 'rojos'],
+    colors: {
+      'primary-900': '#030D21',
+      'primary-700': '#09172E',
+      'primary-600': '#14243F',
+      'primary-100': '#EBF0F9',
+      'secondary-700': '#9C0346',
+      'secondary-600': '#C2185B',
+      'secondary-500': '#DD3A70',
+      'secondary-100': '#FEEEF1',
+      'accent-600': '#E2B04A',
+      'accent-100': '#FBF3E0',
+      'bg-page': '#F5F7F9',
+      'bg-alt': '#E9ECEF',
+      border: '#D8DCE0',
+      'border-strong': '#888D92',
+      'text-secondary': '#4B5056',
+      'text-primary': '#191F25',
     },
   },
   {
