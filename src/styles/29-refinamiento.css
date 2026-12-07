@@ -1,0 +1,320 @@
+/* ===================================================================
+   Refinamiento — el último 10 % que hace que un sitio se vea de estudio
+   ===================================================================
+   Va después de 27-acabado y 28-marca. Lo comparten el sitio público y
+   el lienzo del Editor de página. Criterios, de diseño editorial
+   inmobiliario:
+     - Pocos tamaños de letra, bien diferenciados, que crecen con la
+       pantalla (clamp) en vez de saltar en cada breakpoint.
+     - Títulos con el interletrado apenas cerrado y los renglones
+       balanceados (sin una palabra sola en la última línea).
+     - Todas las secciones con la misma estructura: antetítulo, título,
+       aire. El ritmo se repite y el sitio se lee como uno solo.
+     - La foto manda: velos neutros (no teñidos de verde), etiquetas
+       chicas y translúcidas, un zoom lento al pasar el mouse.
+     - Una sola acción llena por bloque. WhatsApp en las tarjetas es un
+       ícono con borde: sigue a mano pero no grita al lado de «Ver».
+     - Profundidad sutil: bordes finos, sombras largas y suaves.
+   =================================================================== */
+
+:root,
+:host {
+  /* Escala tipográfica fluida (mín. en 375 px, máx. en 1440 px). */
+  --text-hero: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem); /* 36 → 68 */
+  --text-section: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem); /* 30 → 44 */
+  --text-lead: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem); /* 16 → 19 */
+  --section-head-gap: clamp(2.5rem, 1.6rem + 3vw, 4rem); /* 40 → 64 */
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --card-radius: 16px;
+  --hairline: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+
+  /* Velo de las fotos del banner: casi negro con un toque de la paleta. */
+  --hero-scrim: color-mix(in srgb, var(--color-primary-900) 40%, #05080a);
+}
+
+/* ---- 1. Texto ------------------------------------------------------ */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+
+/* ---- 2. Encabezado de sección: antetítulo + título + bajada --------- */
+.section-header {
+  margin-bottom: var(--section-head-gap);
+}
+.section-header h2 {
+  font-size: var(--text-section);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-4);
+}
+/* Rayitas finas a los costados: el antetítulo se lee como rótulo, no como texto suelto. */
+.section-header .section-eyebrow::before,
+.section-header .section-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.section-subtitle {
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+/* «Quiénes somos» va alineado a la izquierda, con la rayita sólo adelante. */
+.about-text .section-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+/* ---- 3. Banner principal ------------------------------------------- */
+.hero h1 {
+  font-size: var(--text-hero);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-6);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.28);
+}
+.hero-subtitle {
+  font-size: var(--text-lead);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 56ch;
+}
+.hero .search-box {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* «¿Vas a vender? Tasá tu propiedad →»: un enlace prolijo, no un subrayado suelto. */
+.hero-cta {
+  margin-top: var(--space-6);
+}
+.hero-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.hero-cta-question {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+}
+.hero-cta-link svg {
+  transition: transform 200ms var(--ease-out);
+}
+.hero-cta-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+.hero-cta-link:hover svg {
+  transform: translateX(3px);
+}
+.hero-cta-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---- 4. Tarjetas de propiedades ------------------------------------ */
+.property-card {
+  border-radius: var(--card-radius);
+  border-color: var(--hairline);
+  overflow: hidden;
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out), border-color 320ms ease;
+}
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-text-primary) 30%, transparent);
+}
+.property-image-link img {
+  transition: transform 900ms var(--ease-out);
+}
+@media (hover: hover) {
+  .property-card:hover .property-image-link img {
+    transform: scale(1.045);
+  }
+}
+/* Etiquetas sobre la foto: chicas y translúcidas, que no tapen la casa. */
+.property-badges .property-badge,
+.property-badges .property-type-badge {
+  padding: 4px 10px;
+  font-size: 11px;
+  line-height: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+.property-badges .property-badge {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.property-badges .property-type-badge {
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.property-price {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.property-content h3 {
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.property-content h3 a {
+  transition: color 160ms ease;
+}
+.property-content h3 a:hover {
+  color: var(--color-primary-600);
+}
+/* WhatsApp: ícono con borde que se llena al pasar el mouse. */
+.property-actions .btn-whatsapp,
+.property-actions .btn-whatsapp:active {
+  background-color: transparent;
+  color: #128c4a;
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+.property-actions .btn-whatsapp:hover {
+  background-color: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- 5. Tarjetas informativas (¿Por qué?, herramientas, testimonios) */
+.why-card,
+.tool-card,
+.testimonial-card,
+.blog-card {
+  border-radius: var(--card-radius);
+  border-color: var(--hairline);
+}
+.why-card p,
+.tool-card p {
+  line-height: 1.65;
+}
+.testimonial-card {
+  padding: var(--space-8);
+}
+.testimonial-text {
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+/* ---- 6. Servicios: mismo radio que el resto de las tarjetas -------- */
+.service-card {
+  border-radius: var(--card-radius);
+}
+
+/* ---- 7. Llamado final y pie: dos piezas, no un bloque verde ------- */
+/* El llamado final es un panel redondeado sobre el fondo claro de la
+   página, no una banda de borde a borde: así nunca se funde con el pie
+   (con paletas oscuras o negras quedaban como un solo bloque). */
+.final-cta {
+  background: transparent;
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+.final-cta > .container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100% - 32px, calc(var(--container-max) - 48px));
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(1.5rem, 0.5rem + 5vw, 4rem);
+  border-radius: clamp(20px, 1rem + 1vw, 28px);
+  background:
+    radial-gradient(70% 120% at 50% -10%, color-mix(in srgb, #fff 9%, transparent), transparent 60%),
+    radial-gradient(50% 80% at 100% 100%, color-mix(in srgb, var(--color-accent-600) 14%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--color-primary-600), var(--color-primary-900));
+  box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--color-primary-900) 70%, transparent);
+}
+.final-cta h2 {
+  font-size: var(--text-section);
+  letter-spacing: -0.02em;
+}
+.final-cta p {
+  font-size: var(--text-lead);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer {
+  background-image: none;
+  background-color: var(--color-primary-900);
+}
+/* La línea de tres colores se veía de plantilla: un filo apenas visible. */
+.footer::before {
+  height: 1px;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+.footer-column h3 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.55);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: var(--space-5, 20px);
+}
+.footer-column h3::after {
+  display: none;
+}
+/* Horarios: un solo reloj para toda la lista, el resto alineado. */
+.footer-hours + .footer-hours svg {
+  visibility: hidden;
+}
+
+/* ---- 8. Movimiento: nada para quien lo pidió reducido -------------- */
+@media (prefers-reduced-motion: reduce) {
+  .property-card,
+  .property-card:hover,
+  .property-image-link img,
+  .hero-cta-link svg {
+    transition: none;
+    transform: none;
+  }
+  .property-card:hover .property-image-link img {
+    transform: none;
+  }
+}

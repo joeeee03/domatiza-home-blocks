@@ -88,6 +88,9 @@
 @import url('27-acabado.css');
 @import url('28-marca.css');
 
+/* Refinamiento: escala tipográfica fluida, ritmo de secciones, fotos y pie (ver su encabezado). */
+@import url('29-refinamiento.css');
+
 /* Overlay del editor inline (Editable.tsx) — sólo clases nuevas
    (`.hb-editable-*`), nunca toca ni redefine ninguna clase de las 11
    vistas. Se importa último a propósito, para ganar la cascada frente

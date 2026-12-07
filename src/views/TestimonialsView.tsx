@@ -30,6 +30,7 @@
       <section className="testimonials fade-in visible">
         <div className="container">
           <div className="section-header">
+            <span className="section-eyebrow">Testimonios</span>
             <h2>Lo que dicen quienes ya operaron con nosotros</h2>
           </div>
 

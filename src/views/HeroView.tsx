@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import type { HostLinkComponent } from '../host/hostTypes';
 import { SearchFormView, type SearchFormOption } from './SearchFormView';
 import { EditableText, EditableImageArea } from '../editor/Editable';
@@ -44,7 +45,9 @@ export function HeroView({ title, subtitle, imageUrl, Link, propertyTypes, locat
         style={
           imageUrl
             ? {
-                background: `linear-gradient(180deg, color-mix(in srgb, var(--color-primary-700) 78%, transparent) 0%, color-mix(in srgb, var(--color-primary-700) 65%, transparent) 40%, color-mix(in srgb, var(--color-primary-700) 72%, transparent) 100%), url('${imageUrl}') center/cover no-repeat`,
+                // Velo neutro (casi negro, con un toque del color de la paleta) en vez de teñir la foto de verde: la
+                // foto conserva sus colores y el texto se lee igual. Más oscuro al pie, donde va el buscador.
+                background: `linear-gradient(180deg, color-mix(in srgb, var(--hero-scrim) 58%, transparent) 0%, color-mix(in srgb, var(--hero-scrim) 46%, transparent) 40%, color-mix(in srgb, var(--hero-scrim) 62%, transparent) 75%, color-mix(in srgb, var(--hero-scrim) 80%, transparent) 100%), url('${imageUrl}') center/cover no-repeat`,
               }
             : undefined
         }
@@ -64,8 +67,9 @@ export function HeroView({ title, subtitle, imageUrl, Link, propertyTypes, locat
           <SearchFormView propertyTypes={propertyTypes} locations={locations} />
 
           <div className="hero-cta">
-            <Link href="/tasar-propiedad" className="btn btn-tertiary">
-              Tasá tu propiedad
+            <Link href="/tasar-propiedad" className="hero-cta-link">
+              <span className="hero-cta-question">¿Vas a vender?</span> Tasá tu propiedad
+              <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>

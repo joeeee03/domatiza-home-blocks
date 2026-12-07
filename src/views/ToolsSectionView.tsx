@@ -11,6 +11,7 @@ export function ToolsSectionView({ Link }: ToolsSectionViewProps) {
     <section className="tools fade-in visible">
       <div className="container">
         <div className="section-header">
+          <span className="section-eyebrow">Calculadoras</span>
           <h2>Herramientas pensadas para vos</h2>
         </div>
 

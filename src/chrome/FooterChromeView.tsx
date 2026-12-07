@@ -167,7 +167,7 @@ export function FooterChromeView({ companyInfo, Link, Image }: FooterChromeViewP
                 </li>
               )}
               {horariosAgrupados.map((h) => (
-                <li key={`${h.label}-${h.horario}`}>
+                <li key={`${h.label}-${h.horario}`} className="footer-hours">
                   <Clock aria-hidden="true" size={18} /> {h.label}: {h.horario}
                 </li>
               ))}

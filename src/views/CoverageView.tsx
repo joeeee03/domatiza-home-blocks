@@ -25,6 +25,7 @@ export function CoverageView({ text, locations, Link }: CoverageViewProps) {
     <section className="coverage fade-in visible">
       <div className="container">
         <div className="section-header">
+          <span className="section-eyebrow">Dónde estamos</span>
           <h2>Operamos en toda la región</h2>
           <EditableText
             as="p"

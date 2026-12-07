@@ -12,6 +12,7 @@ export function BlogPreviewView({ posts, Link, Image }: BlogPreviewViewProps) {
     <section className="blog-preview fade-in visible">
       <div className="container">
         <div className="section-header">
+          <span className="section-eyebrow">Blog</span>
           <h2>Novedades del mercado inmobiliario</h2>
         </div>
 

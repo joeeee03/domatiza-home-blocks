@@ -33,6 +33,7 @@ export function AboutView({ title, paragraphs, imageUrl, companyName, place, Lin
       <div className="container">
         <div className="about-content">
           <div className="about-text">
+            <span className="section-eyebrow">Quiénes somos</span>
             <EditableText as="h2" fieldPath="about.title" label="Título" value={title} placeholder="Título" />
             {paragraphs.map((paragraph, index) => (
               <EditableText

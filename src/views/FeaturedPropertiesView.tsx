@@ -12,6 +12,7 @@ export function FeaturedPropertiesView({ properties, Link, Image }: FeaturedProp
     <section className="featured fade-in visible">
       <div className="container">
         <div className="section-header">
+          <span className="section-eyebrow">Nuestra selección</span>
           <h2>Propiedades destacadas</h2>
         </div>
 
