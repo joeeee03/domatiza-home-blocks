@@ -11,7 +11,7 @@
    Composición (de arriba hacia abajo, todo alineado al mismo borde):
      1. Foto 16:10 con las etiquetas de operación y tipo.
      2. Precio (lo primero que se busca) y, a la derecha, «Destacada».
-     3. Título (hasta 2 renglones, centrado) en la letra de texto.
+     3. Título (hasta 2 renglones) en la letra de texto, firme y nítida.
      4. Ubicación en un renglón.
      5. Franja de datos (m², ambientes, dormitorios…) en un solo renglón,
         sobre un fondo suave: celdas centradas, ícono al lado del valor.
@@ -123,11 +123,10 @@
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.005em;
-  /* El título va centrado (pedido del dueño); el resto, a la izquierda.
-     `balance` reparte las palabras para que los dos renglones queden de
-     largo parecido. */
-  text-align: center;
-  text-wrap: balance;
+  /* Los títulos de la página llevan `text-wrap: balance` (renglones de
+     largo parejo), y acá eso cortaba el primer renglón por la mitad de
+     la tarjeta. El título llena el renglón hasta el borde derecho. */
+  text-wrap: wrap;
   color: var(--color-text-primary);
 }
 
