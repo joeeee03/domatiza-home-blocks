@@ -24,12 +24,23 @@
    Compacta a propósito: aire justo entre bloques, nada apilado que
    pueda ir en un renglón.
 
+   Medidas (todas en múltiplos de 4 px y con una sola proporción):
+     · Letra: escala de ×1,3 → ubicación y datos 13 px, título 17 px,
+       precio 22 px. Cada nivel se distingue del siguiente a simple vista
+       sin que ninguno grite.
+     · Altura de renglón en números enteros: precio 28, título 24 (1,4:
+       dos renglones cómodos de leer), ubicación y datos 18.
+     · Aire interno: 20 px parejo en los cuatro lados (16 en celular y
+       en tarjetas angostas). Entre bloques: precio→título 4, título→
+       ubicación 4 (van juntos, es una sola idea), ubicación→datos 16
+       como mínimo, datos→botones 12.
+
    Los selectores llevan `.property-card` adelante para ganarle a las
    reglas sueltas de los archivos anteriores sin depender del orden.
    =================================================================== */
 
 .property-card {
-  --pc-pad: 18px;
+  --pc-pad: 20px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -67,7 +78,7 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  padding: 14px var(--pc-pad) var(--pc-pad);
+  padding: var(--pc-pad);
 }
 
 .property-card .property-price-row {
@@ -76,7 +87,7 @@
   justify-content: space-between;
   gap: var(--space-2);
   min-height: 28px;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 .property-card .property-price {
   min-width: 0;
@@ -85,7 +96,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 22px;
-  line-height: 1.25;
+  line-height: 28px;
 }
 /* La moneda y el «/mes», más chicos: lo que se lee es el número. */
 /* En la letra de texto: chica, en la letra de títulos se vería borrosa. */
@@ -117,11 +128,11 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 24px;
   letter-spacing: -0.005em;
   /* Los títulos de la página llevan `text-wrap: balance` (renglones de
      largo parejo), y acá eso cortaba el primer renglón por la mitad de
@@ -133,7 +144,7 @@
 .property-card .property-meta {
   display: flex;
   min-width: 0;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 13px;
   line-height: 18px;
   color: var(--color-text-secondary);
@@ -199,6 +210,15 @@
    5 datos: letra e íconos un punto más chicos para que todo entre en el
    renglón. */
 @container (max-width: 360px) {
+  /* Una consulta de contenedor no puede cambiar a la tarjeta misma, sólo
+     lo de adentro: por eso el aire se ajusta en .property-content. */
+  .property-card .property-content {
+    --pc-pad: 16px;
+  }
+  .property-card .property-content h3 {
+    font-size: 16px;
+    line-height: 22px;
+  }
   .property-card .property-specs {
     font-size: 12px;
   }
@@ -282,7 +302,7 @@
   }
 }
 @media (max-width: 374px) {
-  .property-card {
+  .property-card .property-content {
     --pc-pad: 14px;
   }
   .property-card .property-specs {
