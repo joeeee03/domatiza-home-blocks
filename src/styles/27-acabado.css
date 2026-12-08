@@ -96,8 +96,9 @@
 }
 
 /* ---- 3. Comprar / Alquilar: control segmentado ---------------------
-   Antes eran dos bloques grises separados. Ahora una sola pieza con la
-   opción elegida en blanco (portada y listado). */
+   Una sola pieza. La opción elegida va rellena con el color principal,
+   letra blanca y un tilde: blanco sobre gris claro no alcanzaba para
+   darse cuenta de cuál estaba marcada. */
 .search-toggle {
   gap: 0;
   padding: 4px;
@@ -114,10 +115,31 @@
 .search-toggle-btn:hover {
   color: var(--color-text-primary);
 }
+.search-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
 .search-toggle-btn.active {
-  background: var(--color-bg-surface);
-  color: var(--color-primary-600);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text-primary) 8%, transparent), 0 1px 1px color-mix(in srgb, var(--color-text-primary) 4%, transparent);
+  background: var(--color-primary-600);
+  color: #fff;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-primary-900) 35%, transparent);
+}
+.search-toggle-btn.active:hover {
+  color: #fff;
+}
+/* Tilde de la opción elegida (dibujado con CSS: no cambia el marcado). */
+.search-toggle-btn.active::before {
+  content: "";
+  width: 7px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 .search-toggle-btn.active:focus-visible {
   box-shadow: var(--shadow-focus-ring);
