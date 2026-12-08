@@ -57,7 +57,7 @@
 
   /* Títulos más grandes y livianos que en el moderno: la serif de alto
      contraste luce en cuerpo grande y peso normal. */
-  --text-hero: clamp(2.625rem, 1.6rem + 3.9vw, 5rem); /* 42 → 80 */
+  --text-hero: clamp(2.5rem, 1.55rem + 3.5vw, 4.5rem); /* 40 → 72 */
   --text-section: clamp(2.125rem, 1.55rem + 2.1vw, 3.25rem); /* 34 → 52 */
 }
 
@@ -84,7 +84,6 @@
     .lf-close,
     .social-link,
     .share-btn,
-    .property-detail-action,
     .header-phone,
     .header-whatsapp,
     .tasar-progress-dot,
@@ -912,5 +911,723 @@
   }
   [data-estilo='clasico'] .why-grid {
     gap: 40px;
+  }
+}
+
+/* ===================================================================
+   PÁGINAS INTERNAS
+   Mismo criterio que el inicio: rótulos en mayúsculas espaciadas,
+   títulos en serif, líneas de 1 px en lugar de cajas con sombra y
+   fondos de color. Nada de píldoras ni de recuadros grises.
+   =================================================================== */
+
+/* ---- 19. Encabezado de página ----------------------------------------- */
+/* En el moderno es una banda oscura. Acá, una portada de revista: fondo
+   piedra claro, migas como rótulo y el título grande centrado. */
+[data-estilo='clasico'] section.page-hero:not(.page-hero--slim) {
+  --sk-base: var(--sk-light-base);
+  --sk-hl: var(--sk-light-hl);
+  padding: calc(76px + 64px) 0 60px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--color-bg-alt);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+[data-estilo='clasico'] section.page-hero:not(.page-hero--slim)::after {
+  display: none;
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) .page-hero-content {
+  margin-inline: auto;
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) :is(h1, h2:not(.sr-only)) {
+  margin-bottom: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(2.375rem, 1.7rem + 2.4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) .page-hero-subtitle {
+  max-width: 560px;
+  margin: 18px auto 0;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) .breadcrumbs {
+  margin-bottom: 22px;
+}
+[data-estilo='clasico'] .page-hero .breadcrumb-list {
+  gap: 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) .breadcrumb-list {
+  justify-content: center;
+}
+[data-estilo='clasico'] .page-hero .breadcrumb-list li {
+  gap: 12px;
+}
+[data-estilo='clasico'] .page-hero .breadcrumb-list :is(a, [aria-current='page']) {
+  font-weight: 600;
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) .breadcrumb-list a {
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .page-hero .breadcrumb-list a:hover {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+[data-estilo='clasico'] .page-hero:not(.page-hero--slim) .breadcrumb-list [aria-current='page'] {
+  color: var(--color-text-primary);
+}
+/* Separador: una rayita fina en lugar de «/» o «›». */
+[data-estilo='clasico'] .page-hero.page-hero .breadcrumb-list li:not(:last-child)::after {
+  content: '';
+  font-size: 0;
+  width: 14px;
+  height: 1px;
+  background: var(--cl-rule);
+}
+[data-estilo='clasico'] .page-hero + section {
+  padding-top: var(--space-16);
+}
+[data-estilo='clasico'] .page-hero.page-hero--slim + section {
+  padding-top: var(--space-4);
+}
+
+/* ---- 20. Formularios -------------------------------------------------- */
+/* Etiquetas como rótulos; campos rectos de línea fina que se oscurecen al
+   escribir, sin el halo de color del moderno. */
+[data-estilo='clasico'] .form-group label:not(.checkbox-label, .sr-only) {
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .form-group :is(input:not([type='checkbox'], [type='radio']), select, textarea),
+[data-estilo='clasico'] .phone-field {
+  border: 1px solid var(--cl-rule);
+  background-color: #fff;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .form-group :is(input:not([type='checkbox'], [type='radio']), select) {
+  min-height: 50px;
+}
+[data-estilo='clasico'] .form-group .phone-field input[type='tel'] {
+  border: 0;
+  min-height: 48px;
+}
+[data-estilo='clasico'] .form-group :is(input, select, textarea):hover:not(:focus),
+[data-estilo='clasico'] .phone-field:hover:not(:focus-within) {
+  border-color: color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+}
+[data-estilo='clasico'] .form-group :is(input, select, textarea):focus,
+[data-estilo='clasico'] .phone-field:focus-within {
+  border-color: var(--color-text-primary);
+  box-shadow: none;
+}
+[data-estilo='clasico'] .form-group .phone-field input:focus {
+  border: 0;
+}
+[data-estilo='clasico'] .phone-field-country {
+  border-right: 1px solid var(--hairline);
+  background: transparent;
+}
+[data-estilo='clasico'] .phone-field-dial {
+  font-weight: 500;
+}
+[data-estilo='clasico'] .checkbox-visual {
+  width: 20px;
+  height: 20px;
+}
+[data-estilo='clasico'] .checkbox-visual::before {
+  border: 1px solid var(--cl-rule);
+}
+[data-estilo='clasico'] .checkbox-visual:hover::before {
+  border-color: var(--color-text-primary);
+  background: #fff;
+}
+[data-estilo='clasico'] .checkbox-visual:has(input:checked)::before {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+}
+[data-estilo='clasico'] .checkbox-visual-mark {
+  inset: 3px;
+  width: 14px;
+  height: 14px;
+}
+[data-estilo='clasico'] .checkbox-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* ---- 21. Contacto ----------------------------------------------------- */
+[data-estilo='clasico'] .contact-subtitle {
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .contact-details {
+  gap: 0;
+}
+[data-estilo='clasico'] .contact-detail-item {
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--hairline);
+}
+[data-estilo='clasico'] .contact-detail-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+[data-estilo='clasico'] .detail-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .detail-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.25;
+}
+[data-estilo='clasico'] .detail-content h3 {
+  margin-bottom: 6px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .detail-content p {
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .contact-details .contact-map {
+  margin-top: 8px;
+}
+[data-estilo='clasico'] .map-link {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---- 22. Listado: panel de filtros ------------------------------------ */
+[data-estilo='clasico'] .lf-sheet {
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+[data-estilo='clasico'] .lf-head {
+  padding: 20px 22px;
+}
+[data-estilo='clasico'] .lf-head-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+[data-estilo='clasico'] .lf-head-count {
+  background: var(--color-text-primary);
+  color: #fff;
+}
+[data-estilo='clasico'] .lf-body {
+  padding-inline: 22px;
+}
+[data-estilo='clasico'] .lf-section {
+  border-top-color: var(--hairline);
+}
+[data-estilo='clasico'] .lf-section-title,
+[data-estilo='clasico'] .lf-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .lf-section--type {
+  margin-inline: -22px;
+  padding-inline: 22px;
+  background: var(--color-bg-alt);
+  box-shadow: inset 1px 0 0 var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-section--type .lf-section-title svg {
+  color: var(--color-text-primary);
+}
+/* Elecciones de una sola opción: pestañas subrayadas. */
+[data-estilo='clasico'] .lf-segmented,
+[data-estilo='clasico'] .lf-section--type .lf-segmented,
+[data-estilo='clasico'] .lf-currency {
+  gap: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+}
+[data-estilo='clasico'] :is(.lf-segment, .lf-currency-btn) {
+  min-height: 38px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .lf-currency-btn {
+  min-height: 30px;
+  padding-inline: 8px;
+  font-size: 10.5px;
+}
+[data-estilo='clasico'] :is(.lf-segment, .lf-currency-btn):hover:not(.is-active) {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] :is(.lf-segment, .lf-segmented--full .lf-segment, .lf-currency-btn).is-active {
+  background: transparent;
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -1px 0 var(--color-text-primary);
+}
+/* Tipos de propiedad: fichas de línea fina; la elegida, en negro. */
+[data-estilo='clasico'] .lf-type {
+  border: 1px solid var(--hairline);
+  transition: border-color 200ms ease;
+}
+[data-estilo='clasico'] .lf-type:hover {
+  border-color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-type-icon {
+  stroke-width: 1.25;
+}
+[data-estilo='clasico'] .lf-type-label {
+  font-weight: 500;
+}
+[data-estilo='clasico'] .lf-type-count {
+  padding: 0;
+  background: none;
+  font-weight: 500;
+}
+[data-estilo='clasico'] .lf-type.is-selected {
+  border-color: var(--color-text-primary);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-type.is-selected :is(.lf-type-icon) {
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-type.is-selected .lf-type-count {
+  background: none;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-hint {
+  padding: 2px 0 2px 14px;
+  border-left: 1px solid var(--cl-rule);
+  background: none;
+  font-size: 13px;
+}
+[data-estilo='clasico'] .lf-hint svg {
+  display: none;
+}
+[data-estilo='clasico'] :is(.lf-select select, .lf-number, .lf-search, .lf-sort select) {
+  border: 1px solid var(--cl-rule);
+  background-color: #fff;
+  box-shadow: none;
+}
+[data-estilo='clasico'] :is(.lf-number, .lf-search):focus-within,
+[data-estilo='clasico'] :is(.lf-select select, .lf-sort select):focus-visible {
+  border-color: var(--color-text-primary);
+  box-shadow: none;
+  outline: none;
+}
+[data-estilo='clasico'] .lf-number input,
+[data-estilo='clasico'] .lf-search input {
+  border: 0;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .lf-chip {
+  border: 1px solid var(--hairline);
+  background: #fff;
+  font-weight: 500;
+}
+[data-estilo='clasico'] .lf-chip:hover {
+  border-color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-chip.is-selected {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #fff;
+}
+[data-estilo='clasico'] .lf-chip.is-selected .lf-chip-count {
+  color: rgba(255, 255, 255, 0.7);
+}
+[data-estilo='clasico'] :is(.lf-more, .lf-foot-reset) {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .lf-count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .lf-count strong {
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .lf-summary {
+  border-bottom-color: var(--hairline);
+}
+[data-estilo='clasico'] .lf-open {
+  border: 1px solid var(--cl-rule);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- 23. Ficha de la propiedad --------------------------------------- */
+/* La foto principal sin sombra ni esquinas. */
+[data-estilo='clasico'] .gallery-main {
+  box-shadow: none;
+}
+[data-estilo='clasico'] .gallery-thumb {
+  border-width: 1px;
+}
+/* Operación: rótulo fino de línea en vez de la plaquita rosada. */
+[data-estilo='clasico'] .property-detail-section .property-badge.property-detail-badge,
+[data-estilo='clasico'] .sidebar-price-reminder .property-badge {
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .property-detail-title-row h1 {
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+[data-estilo='clasico'] .property-detail-action {
+  border: 1px solid var(--hairline);
+  background: #fff;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .property-detail-action:hover {
+  border-color: var(--color-text-primary);
+  transform: none;
+}
+[data-estilo='clasico'] .property-detail-action svg {
+  stroke-width: 1.5;
+}
+[data-estilo='clasico'] .property-detail-location {
+  color: var(--color-text-secondary);
+}
+/* Datos principales: una tabla de líneas finas, como una ficha técnica.
+   El valor en serif; el nombre del dato como rótulo. */
+[data-estilo='clasico'] .property-detail-section .property-detail-specs-grid {
+  gap: 0;
+  border-top: 1px solid var(--color-text-primary);
+}
+[data-estilo='clasico'] .property-detail-section .spec-item {
+  gap: 14px;
+  padding: 18px 16px 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .property-detail-section .spec-item:hover {
+  transform: none;
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-icon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.25;
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-value {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-label {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Características: grupos con su ícono de línea y la lista en texto. */
+[data-estilo='clasico'] .property-feature-group-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .property-feature-group-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.25;
+}
+[data-estilo='clasico'] .property-feature-group-header h3 {
+  font-size: 21px;
+  font-weight: 400;
+}
+[data-estilo='clasico'] .property-feature-chip {
+  padding: 8px 14px 8px 10px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+  box-shadow: none;
+  font-weight: 400;
+}
+[data-estilo='clasico'] .property-feature-chip:hover {
+  border-color: var(--color-text-primary);
+  box-shadow: none;
+  transform: none;
+}
+[data-estilo='clasico'] .property-feature-chip-icon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .property-description {
+  font-size: 16px;
+  line-height: 1.8;
+}
+/* Tarjeta de contacto: línea fina, sin la sombra flotante. */
+[data-estilo='clasico'] .sidebar-contact-card {
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+[data-estilo='clasico'] .sidebar-price-reminder {
+  align-items: center;
+  border-bottom-color: var(--hairline);
+}
+[data-estilo='clasico'] .sidebar-price-reminder .amount {
+  font-size: 30px;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .sidebar-contact-card h3 {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+[data-estilo='clasico'] .sidebar-quick-info {
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+}
+[data-estilo='clasico'] .quick-info-item svg {
+  color: var(--color-text-secondary);
+  stroke-width: 1.25;
+}
+[data-estilo='clasico'] .quick-info-item strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .agent-info {
+  border-top-color: var(--hairline);
+}
+[data-estilo='clasico'] .btn-tertiary {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---- 24. Tasar, blog y herramientas ----------------------------------- */
+[data-estilo='clasico'] :is(.tasar-card, .tasar-sidebar-card) {
+  border: 1px solid var(--hairline);
+  background: #fff;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .tasar-sidebar-card h3 {
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .tasar-mini-step-num {
+  border: 1px solid var(--cl-rule);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+[data-estilo='clasico'] .tasar-progress-label {
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .tasar-progress-dot {
+  border-width: 1px;
+  font-weight: 500;
+}
+[data-estilo='clasico'] .tasar-progress-line {
+  height: 1px;
+}
+/* Filtro de categorías del blog: pestañas subrayadas. */
+[data-estilo='clasico'] .blog-filter-tabs {
+  gap: 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+[data-estilo='clasico'] .blog-filter-btn,
+[data-estilo='clasico'] .blog-filter-btn.active {
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .blog-filter-btn:hover {
+  background: none;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .blog-filter-btn.active {
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -1px 0 var(--color-text-primary);
+}
+[data-estilo='clasico'] .article-meta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .article-meta svg {
+  stroke-width: 1.25;
+}
+
+/* Calculadoras: misma tarjeta de línea fina y campos rectos; el panel de
+   resultado oscuro queda limpio, sin el resplandor de color. */
+[data-estilo='clasico'] .calculator-card {
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+[data-estilo='clasico'] .calc-card-icon {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .calc-card-icon svg {
+  stroke-width: 1.25;
+}
+[data-estilo='clasico'] .calculator-card .calc-card-header h2 {
+  font-size: 24px;
+  font-weight: 400;
+}
+[data-estilo='clasico'] .calc-field label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .calc-input {
+  border: 1px solid var(--cl-rule);
+}
+[data-estilo='clasico'] .calc-input:hover {
+  border-color: color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+}
+[data-estilo='clasico'] .calc-input:focus-within {
+  border-color: var(--color-text-primary);
+  box-shadow: none;
+}
+[data-estilo='clasico'] :is(.calc-chip, .calc-btn-ghost) {
+  border: 1px solid var(--cl-rule);
+  font-weight: 500;
+}
+[data-estilo='clasico'] .calc-btn-ghost {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] :is(.calc-chip, .calc-btn-ghost):hover {
+  border-color: var(--color-text-primary);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .calc-chip[aria-pressed='true'] {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #fff;
+}
+[data-estilo='clasico'] .calculator-result::after {
+  display: none;
+}
+[data-estilo='clasico'] .calculator-result h2 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+[data-estilo='clasico'] .result-highlight-number {
+  font-weight: 400;
+}
+
+/* ---- 25. Detalles generales ------------------------------------------ */
+/* Foco del teclado: una línea negra fina y separada, como el resto. */
+[data-estilo='clasico'] :is(a, button, .btn):focus-visible {
+  outline: 1px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
+/* Enlaces dentro de texto: subrayado fino y separado. */
+[data-estilo='clasico'] :is(.property-description, .about-text, .checkbox-text, .legal-content) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+[data-estilo='clasico'] .back-to-top {
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  [data-estilo='clasico'] section.page-hero:not(.page-hero--slim) {
+    padding: calc(var(--header-h-mobile) + 40px) 0 40px;
+  }
+  [data-estilo='clasico'] .page-hero .breadcrumbs {
+    margin-bottom: 16px;
+  }
+  [data-estilo='clasico'] .page-hero + section {
+    padding-top: var(--space-10);
+  }
+  [data-estilo='clasico'] .property-detail-section .spec-item {
+    padding: 14px 10px 14px 0;
+  }
+  [data-estilo='clasico'] .property-detail-section .spec-item-value {
+    font-size: 17px;
+  }
+  /* Las tres pestañas tienen que entrar en un celular de 360 px. */
+  [data-estilo='clasico'] .property-tab-btn,
+  [data-estilo='clasico'] .property-tab-btn.active {
+    padding-inline: 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
   }
 }
