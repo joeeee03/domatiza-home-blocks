@@ -47,6 +47,11 @@
      pasar el mouse (se apoya, no flota). */
   --cl-card-hover: color-mix(in srgb, var(--color-text-primary) 26%, transparent);
   --cl-card-shadow: 0 28px 48px -36px rgba(0, 0, 0, 0.38);
+  /* Énfasis: el color de la marca marca lo importante (precio, números,
+     íconos, lo elegido); el acento (dorado en la mayoría de las paletas)
+     sólo en estrellas y «Destacada». Todo lo demás, blanco y negro. */
+  --cl-accent: var(--color-secondary-600);
+  --cl-star: var(--color-accent-600);
 
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -483,8 +488,14 @@
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
+[data-estilo='clasico'] .property-card .property-meta span {
+  gap: 6px;
+}
 [data-estilo='clasico'] .property-card .property-meta svg {
-  display: none;
+  width: 13px;
+  height: 13px;
+  color: var(--cl-accent);
+  stroke-width: 1.75;
 }
 /* Reserva dos renglones: así el precio queda a la misma altura en todas
    las tarjetas y el aire entre bloques es siempre el mismo. */
@@ -493,7 +504,7 @@
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 29px;
   letter-spacing: -0.005em;
 }
@@ -503,18 +514,20 @@
   margin: 0 0 18px;
 }
 [data-estilo='clasico'] .property-card .property-price {
-  font-family: var(--font-body);
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-size: 26px;
   font-weight: 500;
-  line-height: 26px;
-  letter-spacing: 0.02em;
-  color: var(--color-text-primary);
+  line-height: 32px;
+  letter-spacing: -0.005em;
+  color: var(--cl-accent);
 }
+/* La moneda como rótulo chico al lado del número. */
 [data-estilo='clasico'] .property-card .property-price-currency {
-  margin-right: 1px;
-  font-size: 1em;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  margin-right: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  vertical-align: 5px;
 }
 [data-estilo='clasico'] .property-card .property-price-period {
   font-size: 0.82em;
@@ -534,8 +547,10 @@
 [data-estilo='clasico'] .property-card .property-specs span {
   flex: 0 1 auto;
   justify-content: flex-start;
-  padding: 0 14px;
-  font-weight: 400;
+  gap: 6px;
+  padding: 0 12px;
+  color: var(--color-text-primary);
+  font-weight: 500;
   letter-spacing: 0.01em;
 }
 [data-estilo='clasico'] .property-card .property-specs span:first-child {
@@ -545,7 +560,10 @@
   border-left-color: var(--hairline);
 }
 [data-estilo='clasico'] .property-card .property-specs .property-specs-icon {
-  display: none;
+  width: 15px;
+  height: 15px;
+  color: var(--color-text-secondary);
+  stroke-width: 1.5;
 }
 [data-estilo='clasico'] .property-card .property-actions {
   order: 5;
@@ -561,7 +579,7 @@
   letter-spacing: 0.18em;
 }
 [data-estilo='clasico'] .property-card .property-actions .btn-secondary {
-  border-color: var(--cl-rule);
+  border-color: var(--color-text-primary);
 }
 [data-estilo='clasico'] .property-card .property-actions .btn-secondary:hover {
   border-color: var(--color-text-primary);
@@ -572,7 +590,7 @@
   padding: 0;
   border: 1px solid var(--cl-rule);
   background: transparent;
-  color: var(--color-text-primary);
+  color: #128c4a;
 }
 [data-estilo='clasico'] .property-card .property-actions .btn-whatsapp:hover {
   border-color: var(--color-whatsapp, #25d366);
@@ -601,8 +619,15 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+[data-estilo='clasico'] .property-card .property-featured-tag {
+  gap: 5px;
+  color: var(--color-text-primary);
+}
 [data-estilo='clasico'] .property-card .property-featured-tag svg {
-  display: none;
+  width: 12px;
+  height: 12px;
+  color: var(--cl-star);
+  fill: var(--cl-star);
 }
 
 @media (min-width: 768px) {
@@ -618,8 +643,21 @@
     font-size: 20px;
     line-height: 27px;
   }
+  /* Tarjeta angosta (listado con filtros): los cuatro datos con su ícono
+     tienen que entrar en un renglón sin cortarse. */
+  [data-estilo='clasico'] .property-card .property-specs {
+    font-size: 12px;
+  }
   [data-estilo='clasico'] .property-card .property-specs span {
-    padding: 0 10px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  [data-estilo='clasico'] .property-card .property-specs span:last-child {
+    padding-right: 0;
+  }
+  [data-estilo='clasico'] .property-card .property-specs .property-specs-icon {
+    width: 13px;
+    height: 13px;
   }
 }
 
@@ -1642,7 +1680,7 @@
   outline-offset: 3px;
 }
 /* Enlaces dentro de texto: subrayado fino y separado. */
-[data-estilo='clasico'] :is(.property-description, .about-text, .checkbox-text, .legal-content) a {
+[data-estilo='clasico'] :is(.property-description, .about-text, .checkbox-text, .legal-content) a:not(.btn) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -1686,5 +1724,193 @@
     padding-inline: 2px;
     font-size: 10px;
     letter-spacing: 0.06em;
+  }
+}
+
+/* ===================================================================
+   26. ÉNFASIS
+   Lo que tiene que resaltar, resalta: una rayita del color de la marca
+   bajo cada título, números grandes en serif, íconos y estado activo en
+   el color de la marca, estrellas en el acento.
+   =================================================================== */
+/* Rayita bajo el título de cada sección (y a la izquierda en «Quiénes
+   somos»): cierra el bloque del título y lo separa del contenido. */
+[data-estilo='clasico'] .section-header h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 24px auto 0;
+  background: var(--cl-accent);
+}
+[data-estilo='clasico'] .about-text h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 22px 0 26px;
+  background: var(--cl-accent);
+}
+[data-estilo='clasico'] .section-header .section-subtitle {
+  margin-top: 22px;
+}
+
+/* Menú: la página actual y el hover, subrayados con el color de la marca. */
+[data-estilo='clasico'] .nav-link::after {
+  height: 2px;
+  background-color: var(--cl-accent);
+}
+/* Pestañas (buscador, ficha, blog, filtros): la elegida, con la línea
+   del color de la marca. */
+[data-estilo='clasico'] .search-toggle-indicator {
+  height: 2px;
+  background: var(--cl-accent);
+}
+[data-estilo='clasico'] .search-toggle:not(.search-toggle--slide) .search-toggle-btn.active,
+[data-estilo='clasico'] .property-tab-btn.active,
+[data-estilo='clasico'] .blog-filter-btn.active,
+[data-estilo='clasico'] :is(.lf-segment, .lf-segmented--full .lf-segment, .lf-currency-btn).is-active {
+  box-shadow: inset 0 -2px 0 var(--cl-accent);
+}
+
+/* Íconos con significado, en el color de la marca. */
+[data-estilo='clasico'] :is(.trust-item-icon, .tool-icon-svg, .detail-icon svg, .quick-info-item svg),
+[data-estilo='clasico'] .property-detail-section .spec-item-icon,
+[data-estilo='clasico'] .property-feature-group-icon,
+[data-estilo='clasico'] .property-feature-chip-icon,
+[data-estilo='clasico'] .property-detail-location svg {
+  color: var(--cl-accent);
+}
+[data-estilo='clasico'] .tool-icon-svg {
+  width: 24px;
+  height: 24px;
+}
+[data-estilo='clasico'] .tool-icon {
+  width: 56px;
+  height: 56px;
+  border-color: color-mix(in srgb, var(--cl-accent) 30%, transparent);
+}
+
+/* Servicios: número en serif con el color de la marca y una flecha que
+   avanza al pasar el mouse (la tarjeta entera es un enlace). */
+[data-estilo='clasico'] .service-card-content {
+  padding-right: 64px;
+}
+[data-estilo='clasico'] .service-card-content::before {
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--cl-accent);
+}
+[data-estilo='clasico'] .service-card-content::after {
+  content: '';
+  position: absolute;
+  right: 28px;
+  bottom: 30px;
+  width: 22px;
+  height: 22px;
+  background: var(--color-text-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 400ms var(--cl-ease), background-color 300ms ease;
+}
+[data-estilo='clasico'] .service-card:hover .service-card-content::after {
+  transform: translateX(5px);
+  background: var(--cl-accent);
+}
+[data-estilo='clasico'] .service-card h3 {
+  font-weight: 500;
+}
+
+/* «Por qué elegirnos»: el número grande en serif es lo primero que se ve. */
+[data-estilo='clasico'] .why-card::before {
+  margin-bottom: 20px;
+  padding-bottom: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--cl-accent);
+}
+[data-estilo='clasico'] .why-card h3 {
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+[data-estilo='clasico'] .why-card {
+  transition: border-color 400ms ease, box-shadow 600ms var(--cl-ease);
+}
+[data-estilo='clasico'] .why-card:hover {
+  border-color: var(--cl-card-hover);
+  box-shadow: var(--cl-card-shadow);
+}
+
+/* Opiniones: estrellas en el acento y una comilla grande, apenas marcada,
+   arriba a la derecha. */
+[data-estilo='clasico'] .testimonial-card {
+  position: relative;
+}
+[data-estilo='clasico'] .testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  font-family: var(--font-display);
+  font-size: 84px;
+  line-height: 1;
+  color: var(--cl-accent);
+  opacity: 0.16;
+  pointer-events: none;
+}
+[data-estilo='clasico'] :is(.star-filled, .star-empty) {
+  width: 15px;
+  height: 15px;
+}
+[data-estilo='clasico'] .star-filled {
+  color: var(--cl-star);
+  fill: var(--cl-star);
+}
+
+/* Herramientas y blog: títulos de tarjeta más firmes. */
+[data-estilo='clasico'] :is(.tool-card, .blog-card) h3 {
+  font-weight: 500;
+}
+[data-estilo='clasico'] .blog-category {
+  color: var(--cl-accent);
+}
+
+/* Ficha: el precio de la tarjeta de contacto, igual que el de la ficha. */
+[data-estilo='clasico'] .sidebar-price-reminder .amount {
+  color: var(--cl-accent);
+  font-weight: 500;
+}
+[data-estilo='clasico'] .property-detail-price {
+  font-weight: 500;
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-value {
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  [data-estilo='clasico'] .section-header h2::after {
+    margin-top: 18px;
+  }
+  [data-estilo='clasico'] .why-card::before {
+    font-size: 38px;
+  }
+  [data-estilo='clasico'] .service-card-content::after {
+    right: 22px;
+    bottom: 26px;
+  }
+}
+
+/* Tarjeta muy angosta (listado con filtros en pantallas de 1024 px): los
+   datos sin ícono, para que nunca se corten. */
+@container (max-width: 300px) {
+  [data-estilo='clasico'] .property-card .property-specs .property-specs-icon {
+    display: none;
   }
 }
