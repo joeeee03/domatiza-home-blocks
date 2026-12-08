@@ -1,0 +1,200 @@
+/* ===================================================================
+   Tarjeta de propiedad: UN solo diseño
+   ===================================================================
+   La misma tarjeta se usa en el inicio («Propiedades destacadas»), en el
+   listado (/propiedades) y en «Propiedades similares» de la ficha. Antes
+   cada lugar tenía retoques propios repartidos en varios archivos (en el
+   listado el título se cortaba y en el inicio no, el aire interno
+   cambiaba, etc.) y por eso nunca se veían iguales. Este archivo va
+   último y define la tarjeta entera, igual en todos lados.
+
+   Composición (de arriba hacia abajo, todo alineado al mismo borde):
+     1. Foto 3:2 con las etiquetas de operación y tipo.
+     2. Precio (lo primero que se busca) y, a la derecha, «Destacada».
+     3. Título: siempre el lugar de 2 renglones, aunque tenga uno solo,
+        así la ubicación y los datos de las tarjetas vecinas quedan a la
+        misma altura.
+     4. Ubicación en un renglón.
+     5. Franja de datos (m², ambientes, dormitorios…): celdas iguales,
+        centradas, con ícono arriba y valor abajo, entre dos líneas finas.
+     6. Botones, siempre al pie.
+
+   Los selectores llevan `.property-card` adelante para ganarle a las
+   reglas sueltas de los archivos anteriores sin depender del orden.
+   =================================================================== */
+
+.property-card {
+  --pc-pad: 20px;
+  --pc-line: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+/* ---- 1. Foto ---------------------------------------------------- */
+.property-card .property-image {
+  aspect-ratio: 3 / 2;
+}
+.property-card .property-badges {
+  --badge-inset: 12px;
+}
+.property-card .property-badges .property-badge,
+.property-card .property-badges .property-type-badge {
+  padding: 4px 10px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.property-card .property-badges .property-badge {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ---- 2-6. Contenido --------------------------------------------- */
+.property-card .property-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: var(--pc-pad);
+}
+
+.property-card .property-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+.property-card .property-price {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.property-card .property-featured-tag {
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 8px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.property-card .property-content h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(1.35em * 2);
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.property-card .property-meta {
+  display: flex;
+  min-width: 0;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+.property-card .property-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.property-card .property-meta svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+/* Franja de datos: celdas del mismo ancho, centradas. */
+.property-card .property-specs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: visible;
+  margin: 0 0 var(--pc-pad);
+  padding: 12px 0;
+  border-top: 1px solid var(--pc-line);
+  border-bottom: 1px solid var(--pc-line);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-primary);
+}
+.property-card .property-specs span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-weight: 500;
+}
+.property-card .property-specs span + span {
+  border-left: 1px solid var(--pc-line);
+}
+.property-card .property-specs .property-specs-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-secondary);
+}
+
+.property-card .property-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+/* Flechas de la foto: más chicas, que no tapen la casa. */
+.property-card .property-image-nav-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.92);
+}
+.property-card .property-image-nav-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Celular ---------------------------------------------------- */
+@media (max-width: 767px) {
+  .property-card {
+    --pc-pad: 16px;
+  }
+  .property-card .property-price {
+    font-size: 22px;
+  }
+  /* Una sola columna: no hay tarjeta vecina con la que alinear, así que
+     el título no reserva el segundo renglón (quedaría un hueco). */
+  .property-card .property-content h3 {
+    min-height: 0;
+    font-size: 16px;
+  }
+}
+@media (max-width: 374px) {
+  .property-card {
+    --pc-pad: 14px;
+  }
+  .property-card .property-specs {
+    font-size: 12px;
+  }
+}

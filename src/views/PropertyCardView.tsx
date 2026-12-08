@@ -189,7 +189,7 @@ export function PropertyCardView({
         priority={index < priorityCards}
       />
       <div className="property-content">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="property-price-row">
           <div className="property-price">{property.priceLabel}</div>
           {property.featured && (
             <span className="property-featured-tag">

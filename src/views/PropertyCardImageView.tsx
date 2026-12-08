@@ -384,7 +384,7 @@ export function PropertyCardImageView({
       className="property-image"
       style={{
         position: 'relative',
-        aspectRatio: '16/9',
+        aspectRatio: '3/2',
         overflow: 'hidden',
         touchAction: hasMultipleImages ? 'pan-y' : undefined,
       }}

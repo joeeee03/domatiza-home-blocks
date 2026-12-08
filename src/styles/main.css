@@ -91,6 +91,9 @@
 /* Refinamiento: escala tipográfica fluida, ritmo de secciones, fotos y pie (ver su encabezado). */
 @import url('29-refinamiento.css');
 
+/* Tarjeta de propiedad: un solo diseño para inicio, listado y ficha (ver su encabezado). */
+@import url('30-tarjetas.css');
+
 /* Overlay del editor inline (Editable.tsx) — sólo clases nuevas
    (`.hb-editable-*`), nunca toca ni redefine ninguna clase de las 11
    vistas. Se importa último a propósito, para ganar la cascada frente
