@@ -2,13 +2,13 @@
  * Estilo del sitio público (columna `company_info.site_style`, se elige en ADMIN › Sitio web › Estilo).
  *
  *   · «moderno»: el de siempre. Esquinas redondeadas, sombras suaves, letra de títulos amable.
- *   · «clasico»: inmobiliaria tradicional premium, como un catálogo impreso. Papel marfil, esquinas rectas, filetes
- *     finos en vez de sombras, títulos en serif de alto contraste (Playfair Display), rótulos en mayúsculas
- *     espaciadas, ornamentos y numeración romana.
+ *   · «clasico»: inmobiliaria de lujo sobria (Sotheby's, Christie's). Blanco y negro, esquinas rectas, líneas finas
+ *     en vez de sombras, títulos en serif de alto contraste (Playfair Display), rótulos en mayúsculas espaciadas y
+ *     fotos a sangre. Sin adornos de época: clásico de hoy, no antiguo.
  *
  * El estilo NO cambia la estructura ni los textos: es una capa de CSS (`styles/31-estilo-clasico.css`) que se activa
  * con `data-estilo="clasico"` en `<html>` (sitio público) o en `.canvas-root` (lienzo del Editor de página). Los
- * colores de la marca siguen saliendo de la paleta elegida (sólo los neutros se vuelven cálidos).
+ * colores de la marca siguen saliendo de la paleta elegida.
  */
 export type SiteStyleId = 'moderno' | 'clasico';
 
@@ -32,7 +32,7 @@ export const SITE_STYLES: SiteStyle[] = [
     id: 'clasico',
     name: 'Clásico',
     description:
-      'Papel marfil, títulos en serif, filetes finos y fotos con marco, como un catálogo de inmobiliaria tradicional de alta gama.',
+      'Blanco y negro, títulos en serif, líneas finas y mucho aire, como las inmobiliarias de lujo internacionales.',
   },
 ];
 
