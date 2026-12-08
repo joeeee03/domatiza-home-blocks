@@ -31,6 +31,7 @@ import type { HostLinkComponent, HostImageComponent } from '../host/hostTypes';
 import { whatsappLink } from '../lib/whatsappLink';
 import { PropertyCardImageView } from './PropertyCardImageView';
 import { PropertyCardRevealView } from './PropertyCardRevealView';
+import { PropertyPriceView } from './PropertyPriceView';
 
 export interface PropertyCardViewData {
   id: string | number;
@@ -190,7 +191,7 @@ export function PropertyCardView({
       />
       <div className="property-content">
         <div className="property-price-row">
-          <div className="property-price">{property.priceLabel}</div>
+          <PropertyPriceView label={property.priceLabel} />
           {property.featured && (
             <span className="property-featured-tag">
               <Star aria-hidden="true" size={14} fill="currentColor" />

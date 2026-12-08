@@ -11,16 +11,18 @@
    Composición (de arriba hacia abajo, todo alineado al mismo borde):
      1. Foto 16:10 con las etiquetas de operación y tipo.
      2. Precio (lo primero que se busca) y, a la derecha, «Destacada».
-     3. Título: siempre el lugar de 2 renglones, aunque tenga uno solo,
-        así la ubicación y los datos de las tarjetas vecinas quedan a la
-        misma altura.
+     3. Título (hasta 2 renglones) en la letra de texto, firme y nítida.
      4. Ubicación en un renglón.
-     5. Franja de datos (m², ambientes, dormitorios…) en un solo renglón:
-        celdas iguales, centradas, ícono al lado del valor, entre dos
-        líneas finas.
+     5. Franja de datos (m², ambientes, dormitorios…) en un solo renglón,
+        sobre un fondo suave: celdas centradas, ícono al lado del valor.
+     6. Botones.
+   Los datos y los botones van siempre al pie: si una tarjeta tiene el
+   título más corto que su vecina, el aire sobrante queda arriba de la
+   franja de datos (se ve a propósito) y no como un hueco entre el
+   título y la ubicación. Así las franjas y los botones de tarjetas
+   vecinas quedan a la misma altura.
    Compacta a propósito: aire justo entre bloques, nada apilado que
    pueda ir en un renglón.
-     6. Botones, siempre al pie.
 
    Los selectores llevan `.property-card` adelante para ganarle a las
    reglas sueltas de los archivos anteriores sin depender del orden.
@@ -28,11 +30,14 @@
 
 .property-card {
   --pc-pad: 18px;
-  --pc-line: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
   display: flex;
   flex-direction: column;
   min-width: 0;
   text-align: left;
+  /* Apenas despegada del fondo gris aun sin pasar el mouse. */
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-text-primary) 5%, transparent),
+    0 10px 24px -18px color-mix(in srgb, var(--color-text-primary) 28%, transparent);
   /* Los ajustes de tarjeta angosta dependen del ancho de la TARJETA, no
      de la pantalla: una tarjeta del listado con la columna de filtros
      al lado puede ser más angosta que una del inicio. */
@@ -82,6 +87,20 @@
   font-size: 22px;
   line-height: 1.25;
 }
+/* La moneda y el «/mes», más chicos: lo que se lee es el número. */
+/* En la letra de texto: chica, en la letra de títulos se vería borrosa. */
+.property-card .property-price-currency {
+  font-family: var(--font-body);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.property-card .property-price-period {
+  font-family: var(--font-body);
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
 .property-card .property-featured-tag {
   flex-shrink: 0;
   align-items: center;
@@ -98,16 +117,19 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  min-height: calc(1.3em * 2);
   margin: 0 0 6px;
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.3;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--color-text-primary);
 }
 
 .property-card .property-meta {
   display: flex;
   min-width: 0;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-size: 13px;
   line-height: 18px;
   color: var(--color-text-secondary);
@@ -127,18 +149,20 @@
   height: 15px;
 }
 
-/* Franja de datos: un renglón, celdas centradas; cada una ocupa lo que
-   necesita su texto y reparte el resto (así «Gastronomía» no se corta
-   por ser más larga que «100 m²»). */
+/* Franja de datos: un renglón sobre un fondo suave, celdas centradas;
+   cada una ocupa lo que necesita su texto y reparte el resto (así
+   «Gastronomía» no se corta por ser más larga que «100 m²»).
+   `margin-top: auto` la manda al pie junto con los botones. */
 .property-card .property-specs {
   display: flex;
   flex-wrap: nowrap;
   gap: 0;
   overflow: visible;
-  margin: 0 0 14px;
-  padding: 9px 0;
-  border-top: 1px solid var(--pc-line);
-  border-bottom: 1px solid var(--pc-line);
+  margin: auto 0 12px;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-text-primary) 4%, transparent);
   font-size: 13px;
   line-height: 18px;
   color: var(--color-text-primary);
@@ -159,7 +183,7 @@
   font-weight: 500;
 }
 .property-card .property-specs span + span {
-  border-left: 1px solid var(--pc-line);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 .property-card .property-specs .property-specs-icon {
   flex-shrink: 0;
@@ -198,14 +222,39 @@
 .property-card .property-actions {
   display: flex;
   gap: var(--space-2);
-  margin-top: auto;
+  margin-top: 0;
 }
 .property-card .property-actions .btn {
   height: 42px;
+  border-radius: 10px;
 }
+/* «Ver detalles»: borde fino y letra firme; se llena al pasar el mouse. */
+.property-card .property-actions .btn-secondary {
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 18%, transparent);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.property-card .property-actions .btn-secondary:hover {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #fff;
+  transform: none;
+}
+/* WhatsApp: verde suave de fondo, sin borde; verde lleno al pasar. */
 .property-card .property-actions .btn-whatsapp {
   flex: 0 0 42px;
   width: 42px;
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--color-whatsapp, #25d366) 12%, transparent);
+  color: #128c4a;
+}
+.property-card .property-actions .btn-whatsapp:hover {
+  border-color: var(--color-whatsapp, #25d366);
+  background-color: var(--color-whatsapp, #25d366);
+  color: #fff;
 }
 
 /* Flechas de la foto: más chicas, que no tapen la casa. */
@@ -226,11 +275,6 @@
   }
   .property-card .property-price {
     font-size: 21px;
-  }
-  /* Una sola columna: no hay tarjeta vecina con la que alinear, así que
-     el título no reserva el segundo renglón (quedaría un hueco). */
-  .property-card .property-content h3 {
-    min-height: 0;
   }
 }
 @media (max-width: 374px) {

@@ -46,6 +46,7 @@ export * from './views/FinalCtaView';
 export * from './views/PropertyCardImageView';
 export * from './views/PropertyCardRevealView';
 export * from './views/PropertyCardView';
+export * from './views/PropertyPriceView';
 export * from './views/FeaturedPropertiesView';
 export * from './views/BlogPostCardView';
 export * from './views/BlogPreviewView';
