@@ -2189,3 +2189,95 @@
     padding: 16px 18px;
   }
 }
+
+/* ===================================================================
+   28. DETALLES DE LAS GRANDES CASAS
+   Tomados de Christie's, Sotheby's, Emile Garcin, John Taylor, Daniel
+   Féau y Engel & Völkers. Detalles chicos que ordenan la lectura:
+     · una rayita del color de la marca entre el barrio y el nombre de la
+       propiedad (Emile Garcin);
+     · el agente con foto rectangular enmarcada, nombre en serif y una
+       rayita corta en vez de la línea entera (Sotheby's, Christie's);
+     · botones de favorito y compartir con el borde del color de la
+       marca al pasar el mouse (Christie's);
+     · la dirección de la ficha como rótulo espaciado (Sotheby's);
+     · la foto de «Quiénes somos» con un bloque desplazado detrás, como
+       un paspartú (Christie's).
+   =================================================================== */
+
+/* ---- Tarjeta: barrio / rayita / nombre --------------------------------- */
+[data-estilo='clasico'] .property-card .property-meta {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  background: linear-gradient(var(--cl-accent), var(--cl-accent)) left bottom / 22px 1px no-repeat;
+}
+
+/* ---- Tarjeta del agente --------------------------------------------- */
+[data-estilo='clasico'] .agent-info {
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 0;
+  background: linear-gradient(var(--cl-accent), var(--cl-accent)) left top / 24px 1px no-repeat;
+}
+[data-estilo='clasico'] .agent-info .agent-avatar {
+  width: 58px;
+  height: 66px;
+  padding: 3px;
+  border: 1px solid var(--cl-rule);
+  border-radius: 0 !important;
+  background: #fff;
+}
+[data-estilo='clasico'] .agent-info .agent-avatar-img {
+  border-radius: 0 !important;
+}
+[data-estilo='clasico'] .agent-info .agent-info-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+[data-estilo='clasico'] .agent-info .agent-info-role {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---- Ficha: acciones y dirección --------------------------------------- */
+[data-estilo='clasico'] .property-detail-action {
+  transition: border-color 200ms ease, color 200ms ease;
+}
+[data-estilo='clasico'] .property-detail-action:hover,
+[data-estilo='clasico'] .property-detail-action.active {
+  border-color: var(--cl-accent);
+  color: var(--cl-accent);
+}
+[data-estilo='clasico'] .property-detail-location {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .property-detail-location svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---- «Quiénes somos»: foto con un bloque desplazado detrás ------------ */
+[data-estilo='clasico'] .about-image {
+  margin: 0 22px 22px 0;
+  box-shadow: 22px 22px 0 0 var(--cl-tint);
+}
+[data-estilo='clasico'] .about-preview .about-image {
+  box-shadow: 22px 22px 0 0 var(--color-bg-alt);
+}
+@media (max-width: 767px) {
+  [data-estilo='clasico'] .about-image,
+  [data-estilo='clasico'] .about-preview .about-image {
+    margin: 0 12px 12px 0;
+    box-shadow: 12px 12px 0 0 var(--color-bg-alt);
+  }
+}
