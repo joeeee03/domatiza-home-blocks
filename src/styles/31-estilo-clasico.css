@@ -5,43 +5,69 @@
    `.canvas-root` (lienzo del Editor de página). Sin ese atributo este
    archivo no hace nada: el estilo «Moderno» queda tal cual.
 
-   No cambia la estructura ni los colores (siguen saliendo de la paleta):
-   cambia la forma y la letra, con los recursos de las inmobiliarias
-   tradicionales premium:
-     · Esquinas rectas en todo (salvo lo que es redondo por naturaleza:
-       fotos de perfil, puntitos, botones flotantes con un ícono).
-     · Líneas finas en lugar de sombras. Profundidad sólo al pasar el
-       mouse, larga y muy suave.
-     · Títulos con una serif de alto contraste (Cormorant Garamond),
-       más grandes y con interletrado normal, como en las revistas.
-     · Rótulos y botones en mayúsculas chicas y bien espaciadas.
-     · Marcos finos sobre las fotos grandes (servicios, «Quiénes
-       somos», llamado final): el detalle que más «caro» se ve.
-     · En las tarjetas, el orden de catálogo: ubicación como rótulo,
-       nombre de la propiedad en serif, precio, datos entre líneas.
+   Mismo HTML, otra pieza: está pensado como una casa de remates o una
+   inmobiliaria de las de siempre (Sotheby's, Christie's, las de barrio
+   con cartel de bronce), no como el moderno con las esquinas rectas.
+   Los recursos, todos de la tradición editorial:
+     · Papel marfil en lugar de gris frío; tarjetas en blanco cálido.
+     · Una serif de alto contraste (Playfair Display, la de las
+       inmobiliarias de lujo) para títulos, nombres de propiedades y
+       precios. Cormorant Garamond se descartó: sus tildes van casi
+       verticales y corridas, y en castellano («Nicolás») se ven mal.
+     · Rótulos en mayúsculas chicas muy espaciadas; nunca un párrafo
+       entero en mayúsculas.
+     · Filetes: líneas de 1 px, dobles en los marcos importantes, y un
+       ornamento (rombo entre dos líneas) bajo cada título de sección,
+       en el tono «metal» de la paleta (`--cl-gold`).
+     · Nada de sombras ni píldoras: las piezas se separan con aire y con
+       líneas, como en una página impresa.
+     · Fotos con paspartú (marco fino adentro o corrido afuera).
+     · Numeración romana (I, II, III) donde el moderno pone íconos.
+     · Letra capital en el primer párrafo de «Quiénes somos».
+   Los colores de la marca (primario, secundario) no cambian: sólo los
+   neutros se vuelven cálidos.
    =================================================================== */
 
 /* ---- 0. Variables ---------------------------------------------------- */
 /* `:is(html, .canvas-root)` pesa más que `:root`/`:host`, así que estas
    variables ganan sin depender del orden de las hojas. */
 :is(html, .canvas-root)[data-estilo='clasico'] {
-  --font-display: var(--font-cormorant, 'Cormorant Garamond'), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-playfair, 'Playfair Display'), 'Playfair Display', Georgia, 'Times New Roman', serif;
   --cl-brand-font: var(--font-bitter, 'Bitter'), Georgia, 'Times New Roman', serif;
+
+  /* Papel: marfil apenas cálido (no amarillo) y un tono más para las
+     franjas alternas. El blanco de las tarjetas, cálido también. */
+  --color-bg-page: #f7f5f0;
+  --color-bg-alt: #eeebe3;
+  --color-bg-surface: #fffefb;
+  --color-border: #e0dcd2;
+
+  /* El «metal» de la paleta: su acento llevado hacia el texto, para que
+     quede bronce/oro viejo y no amarillo de cartel. */
+  --cl-gold: color-mix(in srgb, var(--color-accent-600) 78%, var(--color-text-primary));
+  --cl-gold-soft: color-mix(in srgb, var(--cl-gold) 45%, transparent);
+  --hairline: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  --cl-rule: color-mix(in srgb, var(--color-text-primary) 18%, transparent);
+
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
   --radius-xl: 0px;
   --radius-2xl: 0px;
   --card-radius: 0px;
-  --hairline: color-mix(in srgb, var(--color-text-primary) 13%, transparent);
-  --cl-rule: color-mix(in srgb, var(--color-text-primary) 16%, transparent);
   --shadow-sm: none;
   --shadow-md: none;
-  --shadow-lg: 0 30px 60px -40px color-mix(in srgb, var(--color-text-primary) 45%, transparent);
-  --shadow-xl: 0 30px 60px -40px color-mix(in srgb, var(--color-text-primary) 45%, transparent);
-  /* Serif de poco «ojo»: necesita más cuerpo que la del estilo moderno. */
-  --text-hero: clamp(2.75rem, 1.75rem + 4.3vw, 5.5rem); /* 44 → 88 */
-  --text-section: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); /* 36 → 60 */
+  --shadow-lg: 0 34px 60px -44px color-mix(in srgb, var(--color-text-primary) 50%, transparent);
+  --shadow-xl: 0 34px 60px -44px color-mix(in srgb, var(--color-text-primary) 50%, transparent);
+
+  /* Títulos más grandes y livianos que en el moderno: la serif de alto
+     contraste luce en cuerpo grande y peso normal. */
+  --text-hero: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem); /* 40 → 76 */
+  --text-section: clamp(2rem, 1.5rem + 2vw, 3.125rem); /* 32 → 50 */
+
+  /* Ornamento: línea · rombo · línea. Va como máscara para pintarlo con
+     el color que toque (oro sobre papel, blanco sobre foto). */
+  --cl-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 14'%3E%3Cpath d='M0 7h52M80 7h52' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M66 1.5 71.5 7 66 12.5 60.5 7Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='66' cy='7' r='1.6' fill='%23000'/%3E%3Ccircle cx='56' cy='7' r='1' fill='%23000'/%3E%3Ccircle cx='76' cy='7' r='1' fill='%23000'/%3E%3C/svg%3E");
 }
 
 /* ---- 1. Esquinas rectas ---------------------------------------------- */
@@ -88,49 +114,72 @@
 }
 
 /* ---- 2. Letra --------------------------------------------------------- */
-[data-estilo='clasico'] :is(h1, h2, h3, h4) {
-  font-weight: 600;
-  letter-spacing: 0;
-}
-/* Cormorant trae los números «de texto» (el 3 y el 9 bajan del renglón):
-   en precios, metros y títulos con números se leen raros. */
+/* Números alineados (todos de la misma altura): en precios, metros y
+   títulos con números los «de texto» se leen raros. */
 [data-estilo='clasico'] {
   font-variant-numeric: lining-nums;
+}
+[data-estilo='clasico'] :is(h1, h2, h3, h4) {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[data-estilo='clasico'] ::selection {
+  background: color-mix(in srgb, var(--cl-gold) 30%, transparent);
 }
 /* El nombre de la inmobiliaria escrito en letras es marca: no cambia. */
 [data-estilo='clasico'] :is(.logo-text, .footer-logo-text) {
   font-family: var(--cl-brand-font);
 }
 
-/* Antetítulo de sección: rótulo fino, muy espaciado, rayas más largas. */
+/* Antetítulo: rótulo fino y muy espaciado, sin las rayas del moderno (el
+   ornamento bajo el título cumple ese papel). */
 [data-estilo='clasico'] .section-eyebrow {
+  gap: 0;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.32em;
 }
-[data-estilo='clasico'] .section-header .section-eyebrow::before,
-[data-estilo='clasico'] .section-header .section-eyebrow::after {
-  width: 44px;
+[data-estilo='clasico'] .section-eyebrow::before,
+[data-estilo='clasico'] .section-eyebrow::after {
+  display: none;
 }
 [data-estilo='clasico'] .section-header h2 {
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.005em;
+  font-weight: 400;
+  line-height: 1.14;
+}
+/* El ornamento bajo cada título de sección. */
+[data-estilo='clasico'] .section-header h2::after,
+[data-estilo='clasico'] .final-cta h2::after,
+[data-estilo='clasico'] .hero h1::after {
+  content: '';
+  display: block;
+  width: 132px;
+  height: 14px;
+  margin: 26px auto 0;
+  background: var(--cl-gold);
+  -webkit-mask: var(--cl-ornament) center / contain no-repeat;
+  mask: var(--cl-ornament) center / contain no-repeat;
+}
+[data-estilo='clasico'] .section-subtitle {
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 /* ---- 3. Botones: rectos, mayúsculas espaciadas ------------------------ */
 [data-estilo='clasico'] .btn {
   white-space: nowrap;
   min-height: 50px;
-  padding-inline: 30px;
-  font-size: 12px;
+  padding-inline: 32px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   box-shadow: none;
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
 }
 [data-estilo='clasico'] .btn:hover {
   transform: none;
+  box-shadow: none;
 }
 [data-estilo='clasico'] .btn-secondary,
 [data-estilo='clasico'] .btn-secondary:active {
@@ -141,49 +190,171 @@
 [data-estilo='clasico'] .btn-secondary:hover {
   border-color: var(--color-text-primary);
   background: var(--color-text-primary);
-  color: #fff;
+  color: var(--color-bg-surface);
 }
 
 /* ---- 4. Encabezado ---------------------------------------------------- */
-[data-estilo='clasico'] .header {
+/* Papel, sin sombra, con un filete doble al pie (como el de una carta
+   con membrete). */
+[data-estilo='clasico'] .header,
+[data-estilo='clasico'] .header.scrolled {
+  background: color-mix(in srgb, var(--color-bg-page) 96%, transparent);
   box-shadow: none;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 3px double var(--cl-rule);
 }
 [data-estilo='clasico'] .nav-link,
 [data-estilo='clasico'] .dropdown-toggle {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+/* Subrayado: un filete fino en el metal a todo el ancho de la palabra
+   (en el moderno es una rayita roja de 22 px). Se abre desde el centro
+   al pasar el mouse y queda fijo en la página actual. */
+[data-estilo='clasico'] .nav-link::after {
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--cl-gold);
+  transform: scaleX(0);
+}
+[data-estilo='clasico'] .nav-link:hover::after,
+[data-estilo='clasico'] .nav-link.active::after {
+  transform: scaleX(1);
+}
+[data-estilo='clasico'] .header :is(.nav-link, .dropdown-toggle):hover,
+[data-estilo='clasico'] .header .nav-link.active {
+  background: none;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+[data-estilo='clasico'] .dropdown-menu {
+  border: 1px solid var(--hairline);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-lg);
 }
 [data-estilo='clasico'] .header-utils .btn {
   min-height: 44px;
   padding-inline: 22px;
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
-/* ---- 5. Portada ------------------------------------------------------- */
-[data-estilo='clasico'] .hero h1 {
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
+/* Menú del celular: los enlaces en serif grande, como un índice. */
+[data-estilo='clasico'] .mobile-menu {
+  background: var(--color-bg-page);
 }
-[data-estilo='clasico'] .hero-subtitle {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+[data-estilo='clasico'] :is(.mobile-nav-link, .mobile-nav-group-toggle) {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
-[data-estilo='clasico'] .search-box {
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.55);
-}
-[data-estilo='clasico'] .search-toggle-btn,
-[data-estilo='clasico'] .btn-search {
+[data-estilo='clasico'] .mobile-nav-sublink {
   font-size: 12px;
-  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+/* ---- 5. Portada ------------------------------------------------------- */
+/* Paspartú: un marco fino adentro de la foto, a la misma distancia de
+   los cuatro bordes (arriba se cuenta desde el pie del encabezado). */
+[data-estilo='clasico'] .hero::after {
+  content: '';
+  position: absolute;
+  top: calc(76px + 24px);
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+[data-estilo='clasico'] .hero-content {
+  position: relative;
+  z-index: 2;
+}
+[data-estilo='clasico'] .hero h1 {
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+[data-estilo='clasico'] .hero h1::after {
+  margin-top: 28px;
+  background: color-mix(in srgb, var(--cl-gold) 70%, #fff);
+}
+[data-estilo='clasico'] .hero-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Buscador: una ficha de papel con filete interior; las pestañas
+   «Comprar / Alquilar» como solapas subrayadas y los campos como
+   renglones de formulario impreso. */
+[data-estilo='clasico'] .search-box {
+  background: var(--color-bg-surface);
+  outline: 1px solid var(--cl-gold-soft);
+  outline-offset: -9px;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+}
+[data-estilo='clasico'] .search-toggle {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 1px solid var(--hairline);
+}
+[data-estilo='clasico'] .search-toggle-indicator {
+  top: auto;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-text-primary);
+  box-shadow: none;
+}
+[data-estilo='clasico'] .search-toggle-btn,
+[data-estilo='clasico'] .search-toggle-btn.active,
+[data-estilo='clasico'] .search-toggle-btn.active:hover {
+  background: transparent;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .search-toggle-btn {
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .search-toggle-btn.active {
+  color: var(--color-text-primary);
+}
+/* Sin el relleno deslizante (listado): la elegida, subrayada. */
+[data-estilo='clasico'] .search-toggle:not(.search-toggle--slide) .search-toggle-btn.active {
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--color-text-primary);
+}
+[data-estilo='clasico'] .search-toggle-check {
+  display: none;
+}
+[data-estilo='clasico'] .search-select {
+  border: 0;
+  border-bottom: 1px solid var(--cl-rule);
+  background-color: transparent;
+  padding-left: 2px;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .search-select:focus {
+  border-bottom-color: var(--color-text-primary);
+  box-shadow: none;
+  outline: none;
+}
+[data-estilo='clasico'] .btn-search {
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
 /* «¿Vas a vender? Tasá tu propiedad»: de píldora a enlace subrayado. */
 [data-estilo='clasico'] .hero-cta-link {
   padding: 0 0 6px;
@@ -191,8 +362,8 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.55);
   background: none;
   backdrop-filter: none;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 [data-estilo='clasico'] .hero-cta-link:hover {
@@ -201,202 +372,206 @@
 }
 
 /* ---- 6. Franja de confianza ------------------------------------------ */
+/* Rótulos separados por filetes verticales, íconos en el metal. */
+[data-estilo='clasico'] .trust-bar {
+  border-bottom: 1px solid var(--hairline);
+}
 [data-estilo='clasico'] .trust-item {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .trust-item-icon {
+  color: var(--cl-gold);
+  stroke-width: 1.5;
+}
+@media (min-width: 768px) {
+  [data-estilo='clasico'] .trust-items {
+    gap: 0;
+  }
+  [data-estilo='clasico'] .trust-item {
+    width: auto;
+    max-width: none;
+    padding: 4px 36px;
+  }
+  [data-estilo='clasico'] .trust-item + .trust-item {
+    border-left: 1px solid var(--cl-rule);
+  }
 }
 
-/* ---- 7. Marcos finos sobre las fotos grandes ------------------------- */
-/* `::after` de los servicios ya es el velo oscuro de la foto: el marco va
-   en `::before`. */
-[data-estilo='clasico'] .service-card::before,
-[data-estilo='clasico'] .final-cta > .container::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  z-index: 2;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  pointer-events: none;
-  transition: inset 600ms var(--ease-out), border-color 600ms var(--ease-out);
-}
-[data-estilo='clasico'] .service-card:hover::before {
-  inset: 20px;
-  border-color: rgba(255, 255, 255, 0.6);
+/* ---- 7. Servicios: foto arriba, epígrafe abajo ----------------------- */
+/* En el moderno el título va sobre la foto con un velo oscuro; acá la
+   foto queda limpia, con paspartú, y debajo va el epígrafe numerado
+   (I, II, III) como en un catálogo. */
+[data-estilo='clasico'] .services-grid {
+  counter-reset: cl-servicio;
 }
 [data-estilo='clasico'] .service-card {
+  counter-increment: cl-servicio;
+  justify-content: flex-start;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
   box-shadow: none;
+  color: var(--color-text-primary);
 }
 [data-estilo='clasico'] .service-card:hover {
   transform: none;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .service-card::after {
+  display: none;
+}
+[data-estilo='clasico'] .service-card .service-card-bg {
+  position: relative !important;
+  display: block;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  filter: none;
+  transform: none;
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -14px;
+  transition: outline-offset 600ms var(--ease-out), outline-color 600ms var(--ease-out), filter 600ms ease;
+}
+[data-estilo='clasico'] .service-card:hover .service-card-bg {
+  filter: brightness(1.04);
+  transform: none;
+  outline-color: rgba(255, 255, 255, 0.85);
+  outline-offset: -20px;
+}
+[data-estilo='clasico'] .service-card-content {
+  padding: 26px 8px 4px;
+  text-align: center;
+}
+[data-estilo='clasico'] .service-card-content::before {
+  content: counter(cl-servicio, upper-roman);
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--cl-gold);
 }
 [data-estilo='clasico'] .service-card h3 {
-  font-size: clamp(1.625rem, 1.4rem + 0.6vw, 2rem);
-  font-weight: 600;
-}
-
-/* «Quiénes somos»: la foto con un marco fino adentro, sin sombra. */
-[data-estilo='clasico'] .about-image img {
-  box-shadow: none;
-  outline: 1px solid rgba(255, 255, 255, 0.55);
-  outline-offset: -16px;
-}
-[data-estilo='clasico'] .about-image::after {
-  box-shadow: none;
-}
-
-/* ---- 8. Tarjetas informativas (compromiso, herramientas, opiniones) -- */
-[data-estilo='clasico'] :is(.why-card, .tool-card, .testimonial-card, .blog-card) {
-  border: 1px solid var(--hairline);
-  box-shadow: none;
-  transition: border-color 300ms ease, box-shadow 400ms var(--ease-out);
-}
-[data-estilo='clasico'] :is(.why-card, .tool-card, .testimonial-card, .blog-card):hover {
-  transform: none;
-  border-color: var(--cl-rule);
-  box-shadow: var(--shadow-lg);
-}
-[data-estilo='clasico'] :is(.why-card, .tool-card) h3 {
-  font-size: 26px;
-  line-height: 1.15;
-}
-/* Íconos: cuadrado de línea fina, sin relleno. */
-[data-estilo='clasico'] :is(.why-icon, .tool-icon) {
-  border: 1px solid color-mix(in srgb, var(--color-primary-600) 35%, transparent);
-  background: transparent;
-}
-
-/* Opiniones: la cita en serif itálica, que se lea como una cita. */
-[data-estilo='clasico'] .testimonial-text {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.45;
+  margin: 0;
   color: var(--color-text-primary);
-}
-[data-estilo='clasico'] .author-name {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* Blog. */
-[data-estilo='clasico'] .blog-category {
-  background: transparent;
-  border: 1px solid currentColor;
-  letter-spacing: 0.18em;
-}
-[data-estilo='clasico'] .blog-card h3 {
-  font-size: 24px;
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+  font-weight: 400;
   line-height: 1.2;
+  text-shadow: none;
+}
+/* Debajo del título, un filete corto que se estira al pasar el mouse. */
+[data-estilo='clasico'] .service-card h3::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 16px auto 0;
+  background: var(--cl-gold);
+  transition: width 500ms var(--ease-out);
+}
+[data-estilo='clasico'] .service-card:hover h3::after {
+  width: 72px;
 }
 
-/* Zonas de cobertura. */
-[data-estilo='clasico'] .coverage-list li {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* ---- 9. Llamado final ------------------------------------------------- */
-[data-estilo='clasico'] .final-cta > .container {
-  box-shadow: none;
-}
-[data-estilo='clasico'] .final-cta > .container::after {
-  inset: 18px;
-  border-color: rgba(255, 255, 255, 0.2);
-}
-[data-estilo='clasico'] .final-cta h2 {
-  font-weight: 500;
-}
-/* Sobre el fondo oscuro el botón de línea va en blanco. */
-[data-estilo='clasico'] .final-cta .btn-secondary,
-[data-estilo='clasico'] .final-cta .btn-secondary:active {
-  border-color: rgba(255, 255, 255, 0.7);
-  background: transparent;
-  color: #fff;
-}
-[data-estilo='clasico'] .final-cta .btn-secondary:hover {
-  border-color: #fff;
-  background: #fff;
-  color: var(--color-primary-900);
-}
-[data-estilo='clasico'] .cta-buttons .btn {
-  width: auto;
-  min-width: min(100%, 300px);
-  white-space: nowrap;
-}
-
-/* ---- 10. Pie ---------------------------------------------------------- */
-[data-estilo='clasico'] .footer-column h3 {
-  letter-spacing: 0.24em;
-}
-
-/* ---- 11. Tarjeta de propiedad: orden de catálogo ---------------------- */
-/* Ubicación como rótulo arriba, el nombre en serif, después el precio y
-   los datos entre dos líneas finas. Mismo HTML: el orden lo da `order`. */
+/* ---- 8. Tarjeta de propiedad: ficha de catálogo ---------------------- */
+/* Paspartú blanco alrededor de la foto; ubicación como rótulo, el nombre
+   en serif, un filete corto y el precio también en serif; los datos en
+   texto (sin íconos) entre filetes. Mismo HTML: el orden lo da `order`. */
 [data-estilo='clasico'] .property-card {
+  padding: 8px;
   border: 1px solid var(--hairline);
+  background: var(--color-bg-surface);
   box-shadow: none;
   transition: border-color 300ms ease, box-shadow 500ms var(--ease-out);
 }
 [data-estilo='clasico'] .property-card:hover {
   transform: none;
-  border-color: var(--cl-rule);
+  border-color: var(--cl-gold-soft);
   box-shadow: var(--shadow-lg);
 }
 [data-estilo='clasico'] .property-card .property-content {
-  padding: 22px var(--pc-pad) var(--pc-pad);
+  padding: 22px calc(var(--pc-pad) - 6px) calc(var(--pc-pad) - 8px);
 }
 [data-estilo='clasico'] .property-card .property-meta {
   order: 1;
-  margin: 0 0 8px;
-  font-size: 11px;
+  margin: 0 0 10px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 16px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--color-text-secondary);
 }
 [data-estilo='clasico'] .property-card .property-meta svg {
-  width: 13px;
-  height: 13px;
+  display: none;
 }
 [data-estilo='clasico'] .property-card .property-content h3 {
   order: 2;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: 25px;
-  font-weight: 600;
+  font-size: 21px;
+  font-weight: 400;
   line-height: 28px;
   letter-spacing: 0;
 }
 [data-estilo='clasico'] .property-card .property-price-row {
   order: 3;
-  margin: 0 0 18px;
+  min-height: 0;
+  margin: 0 0 20px;
+  padding-top: 14px;
+  background: linear-gradient(var(--cl-gold), var(--cl-gold)) left top / 28px 1px no-repeat;
 }
 [data-estilo='clasico'] .property-card .property-price {
-  font-family: var(--font-body);
-  font-size: 19px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
   letter-spacing: 0.01em;
+  color: var(--color-text-primary);
 }
 [data-estilo='clasico'] .property-card .property-price-currency {
-  font-size: 0.68em;
-  letter-spacing: 0.12em;
+  margin-right: 2px;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  vertical-align: 0.42em;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .property-card .property-price-period {
+  font-size: 0.5em;
+  letter-spacing: 0.04em;
 }
 [data-estilo='clasico'] .property-card .property-specs {
   order: 4;
-  padding: 12px 0;
-  border-top: 1px solid var(--cl-rule);
-  border-bottom: 1px solid var(--cl-rule);
+  margin-bottom: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
   background: none;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+[data-estilo='clasico'] .property-card .property-specs span {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+[data-estilo='clasico'] .property-card .property-specs span + span {
+  border-left-color: var(--hairline);
+}
+[data-estilo='clasico'] .property-card .property-specs .property-specs-icon {
+  display: none;
 }
 [data-estilo='clasico'] .property-card .property-actions {
   order: 5;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 [data-estilo='clasico'] .property-card .property-specs + .property-actions {
   margin-top: 0;
@@ -404,9 +579,8 @@
 [data-estilo='clasico'] .property-card .property-actions .btn {
   min-height: 0;
   height: 44px;
-  font-size: 11.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.2em;
 }
 [data-estilo='clasico'] .property-card .property-actions .btn-secondary {
   border-color: var(--color-text-primary);
@@ -417,20 +591,458 @@
   padding: 0;
   border: 1px solid var(--cl-rule);
   background: transparent;
+  color: var(--color-text-primary);
 }
+[data-estilo='clasico'] .property-card .property-actions .btn-whatsapp:hover {
+  border-color: var(--color-whatsapp, #25d366);
+  background: var(--color-whatsapp, #25d366);
+  color: #fff;
+}
+/* Etiquetas sobre la foto: plaquitas rectas, letra espaciada. */
 [data-estilo='clasico'] .property-card .property-badges :is(.property-badge, .property-type-badge) {
-  letter-spacing: 0.16em;
+  padding: 5px 10px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .property-card .property-badges .property-type-badge {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
 }
 [data-estilo='clasico'] .property-card .property-featured-tag {
-  border: 1px solid color-mix(in srgb, var(--color-accent-600) 45%, transparent);
+  border: 1px solid var(--cl-gold-soft);
   background: transparent;
-  letter-spacing: 0.08em;
+  color: var(--cl-gold);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 @container (max-width: 360px) {
   [data-estilo='clasico'] .property-card .property-content h3 {
-    font-size: 23px;
+    font-size: 20px;
     line-height: 26px;
+  }
+  [data-estilo='clasico'] .property-card .property-price {
+    font-size: 22px;
+  }
+}
+
+/* ---- 9. «Por qué elegirnos»: columnas con filetes y números romanos -- */
+/* Sin cajas: tres columnas de texto separadas por filetes verticales,
+   cada una encabezada por su número romano en el metal. */
+[data-estilo='clasico'] .why-grid {
+  counter-reset: cl-motivo;
+  gap: 0;
+}
+[data-estilo='clasico'] .why-card {
+  counter-increment: cl-motivo;
+  padding: 8px 40px 4px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .why-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .why-card::before {
+  content: counter(cl-motivo, upper-roman);
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--cl-gold);
+}
+[data-estilo='clasico'] .why-icon {
+  display: none;
+}
+[data-estilo='clasico'] .why-card h3 {
+  font-size: 23px;
+  line-height: 1.25;
+}
+[data-estilo='clasico'] .why-card p {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+@media (min-width: 768px) {
+  [data-estilo='clasico'] .why-card + .why-card {
+    border-left: 1px solid var(--cl-rule);
+  }
+}
+@media (max-width: 767px) {
+  [data-estilo='clasico'] .why-card {
+    padding: 32px 8px;
+  }
+  [data-estilo='clasico'] .why-card + .why-card {
+    border-top: 1px solid var(--cl-rule);
+  }
+}
+
+/* ---- 10. Herramientas: paneles con filete doble ---------------------- */
+[data-estilo='clasico'] .tool-card {
+  border: 3px double var(--cl-rule);
+  background: var(--color-bg-surface);
+  box-shadow: none;
+  transition: border-color 300ms ease;
+}
+[data-estilo='clasico'] .tool-card:hover {
+  transform: none;
+  border-color: var(--cl-gold-soft);
+  box-shadow: none;
+}
+[data-estilo='clasico'] .tool-icon {
+  border: 1px solid var(--cl-gold-soft);
+  background: transparent;
+  color: var(--cl-gold);
+}
+[data-estilo='clasico'] .tool-icon-svg {
+  color: var(--cl-gold);
+  stroke-width: 1.5;
+}
+[data-estilo='clasico'] .tool-card h3 {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+/* ---- 11. Zonas: una línea de rótulos separados por rombos ------------ */
+[data-estilo='clasico'] .coverage-list {
+  gap: 12px 0;
+}
+[data-estilo='clasico'] .coverage-list li {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .coverage-list li svg {
+  display: none;
+}
+[data-estilo='clasico'] .coverage-list li + li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 22px;
+  border: 1px solid var(--cl-gold);
+  transform: rotate(45deg);
+}
+
+/* ---- 12. «Quiénes somos»: letra capital y foto con marco corrido ------ */
+[data-estilo='clasico'] .about-text h2 {
+  font-size: var(--text-section);
+  line-height: 1.14;
+}
+[data-estilo='clasico'] .about-text h2 + p::first-letter {
+  float: left;
+  margin: 6px 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 4.2em;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--color-secondary-600);
+}
+[data-estilo='clasico'] .about-image {
+  overflow: visible;
+  isolation: isolate;
+}
+[data-estilo='clasico'] .about-image img {
+  box-shadow: none;
+}
+[data-estilo='clasico'] .about-image:hover img {
+  transform: none;
+}
+/* El marco: un filete en el metal corrido 18 px abajo a la derecha. */
+[data-estilo='clasico'] .about-image::after {
+  inset: 18px -18px -18px 18px;
+  z-index: -1;
+  border: 1px solid var(--cl-gold);
+  box-shadow: none;
+}
+
+/* ---- 13. Opiniones: citas de revista ---------------------------------- */
+[data-estilo='clasico'] .testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 28px 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+[data-estilo='clasico'] .testimonial-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+/* Comilla grande en el metal, arriba al centro. */
+[data-estilo='clasico'] .testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--cl-gold);
+}
+[data-estilo='clasico'] .testimonial-rating {
+  justify-content: center;
+}
+[data-estilo='clasico'] :is(.star-filled, .star-empty) {
+  width: 14px;
+  height: 14px;
+}
+[data-estilo='clasico'] .star-filled {
+  color: var(--cl-gold);
+}
+[data-estilo='clasico'] .testimonial-text {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .testimonial-quote::before,
+[data-estilo='clasico'] .testimonial-quote::after {
+  content: none;
+}
+[data-estilo='clasico'] .testimonial-author {
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 22px;
+  background: linear-gradient(var(--cl-gold), var(--cl-gold)) center top / 28px 1px no-repeat;
+  text-align: left;
+}
+[data-estilo='clasico'] .author-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .author-type {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+}
+@media (min-width: 1024px) {
+  [data-estilo='clasico'] .testimonials-grid {
+    gap: 0;
+  }
+  [data-estilo='clasico'] .testimonial-card + .testimonial-card {
+    border-left: 1px solid var(--hairline);
+  }
+}
+
+/* ---- 14. Blog: notas como en una revista ------------------------------ */
+[data-estilo='clasico'] .blog-card {
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--color-bg-surface);
+  box-shadow: none;
+  transition: border-color 300ms ease, box-shadow 500ms var(--ease-out);
+}
+[data-estilo='clasico'] .blog-card:hover {
+  transform: none;
+  border-color: var(--cl-gold-soft);
+  box-shadow: var(--shadow-lg);
+}
+[data-estilo='clasico'] .blog-category {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cl-gold);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+/* «Leer nota»: rótulo subrayado con un filete, como los botones. */
+[data-estilo='clasico'] .blog-link {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--cl-gold-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .blog-link:hover {
+  border-bottom-color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .blog-card h3 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ---- 15. Llamado final ------------------------------------------------ */
+/* El panel oscuro con doble marco: filete en el metal y otro blanco más
+   adentro. El botón de WhatsApp toma el metal (el verde chillón rompe
+   la pieza); el de consulta, línea blanca. */
+[data-estilo='clasico'] .final-cta > .container {
+  box-shadow: none;
+}
+[data-estilo='clasico'] .final-cta > .container::before,
+[data-estilo='clasico'] .final-cta > .container::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+[data-estilo='clasico'] .final-cta > .container::before {
+  inset: 14px;
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--cl-gold) 70%, transparent);
+}
+[data-estilo='clasico'] .final-cta > .container::after {
+  inset: 20px;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+[data-estilo='clasico'] .final-cta h2 {
+  font-weight: 400;
+}
+[data-estilo='clasico'] .final-cta h2::after {
+  margin-top: 22px;
+}
+[data-estilo='clasico'] .final-cta .btn-whatsapp,
+[data-estilo='clasico'] .final-cta .btn-whatsapp:active {
+  border: 1px solid var(--cl-gold);
+  background: var(--cl-gold);
+  color: #111;
+}
+/* Con el texto en una línea el ícono era lo que se achicaba. */
+[data-estilo='clasico'] .btn svg {
+  flex-shrink: 0;
+}
+[data-estilo='clasico'] .final-cta .btn svg {
+  width: 16px;
+  height: 16px;
+}
+[data-estilo='clasico'] .final-cta .btn-whatsapp:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #111;
+}
+[data-estilo='clasico'] .final-cta .btn-secondary,
+[data-estilo='clasico'] .final-cta .btn-secondary:active {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: #fff;
+}
+[data-estilo='clasico'] .final-cta .btn-secondary:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #111;
+}
+[data-estilo='clasico'] .cta-buttons .btn {
+  width: auto;
+  min-width: min(100%, 300px);
+  white-space: nowrap;
+}
+
+/* ---- 16. Pie ---------------------------------------------------------- */
+[data-estilo='clasico'] .footer {
+  border-top: 3px double color-mix(in srgb, var(--cl-gold) 60%, transparent);
+}
+[data-estilo='clasico'] .footer-column h3 {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--cl-gold);
+}
+
+/* ---- 17. Ficha de la propiedad --------------------------------------- */
+/* El precio en la serif a peso normal (en negrita se empasta) y la
+   moneda como rótulo chico, igual que en las tarjetas. */
+[data-estilo='clasico'] :is(.property-detail-price, .sidebar-price-reminder .amount) {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+[data-estilo='clasico'] .property-detail-price .property-detail-price-currency {
+  margin-right: 4px;
+  font-family: var(--font-body);
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  vertical-align: 0.55em;
+}
+/* Pestañas «Descripción / Características / Ubicación»: solapas
+   subrayadas como las del buscador, no un control segmentado. */
+[data-estilo='clasico'] .property-tab-list {
+  padding: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  box-shadow: none;
+}
+[data-estilo='clasico'] .property-tab-btn,
+[data-estilo='clasico'] .property-tab-btn.active {
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-estilo='clasico'] .property-tab-btn.active {
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -2px 0 var(--color-text-primary);
+}
+[data-estilo='clasico'] .property-tab-btn:hover {
+  color: var(--color-text-primary);
+}
+/* Botones del menú del celular: mismo rótulo que el resto. */
+[data-estilo='clasico'] .mobile-menu-cta .btn {
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+}
+
+/* ---- 18. Celular ------------------------------------------------------ */
+@media (max-width: 767px) {
+  [data-estilo='clasico'] .hero::after {
+    top: calc(var(--header-h-mobile) + 14px);
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+  }
+  [data-estilo='clasico'] .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+  [data-estilo='clasico'] .section-header h2::after,
+  [data-estilo='clasico'] .final-cta h2::after,
+  [data-estilo='clasico'] .hero h1::after {
+    width: 110px;
+    height: 12px;
+    margin-top: 20px;
+  }
+  [data-estilo='clasico'] .trust-item {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  [data-estilo='clasico'] .coverage-list li + li::before {
+    margin: 0 14px;
+  }
+  [data-estilo='clasico'] .about-image::after {
+    inset: 12px -10px -12px 10px;
+  }
+  [data-estilo='clasico'] .testimonial-text {
+    font-size: 18px;
+  }
+  [data-estilo='clasico'] .final-cta > .container::before {
+    inset: 10px;
+  }
+  [data-estilo='clasico'] .final-cta > .container::after {
+    inset: 15px;
   }
 }
