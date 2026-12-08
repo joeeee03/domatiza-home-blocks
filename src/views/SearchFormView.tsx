@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition, type FormEvent } from 'react';
-import { LoaderCircle, Search } from 'lucide-react';
+import { Check, LoaderCircle, Search } from 'lucide-react';
 import { useHostSearchNavigate } from '../host/HostComponentsContext';
 
 /**
@@ -112,23 +112,36 @@ export function SearchFormView({ propertyTypes, locations }: SearchFormViewProps
 
   return (
     <div className="search-box">
-      <div className="search-toggle" role="group" aria-label="Tipo de búsqueda">
-        <button
-          type="button"
-          className={`search-toggle-btn${operation === 'venta' ? ' active' : ''}`}
-          aria-pressed={operation === 'venta'}
-          onClick={() => setOperation('venta')}
-        >
-          Comprar
-        </button>
-        <button
-          type="button"
-          className={`search-toggle-btn${operation === 'alquiler' ? ' active' : ''}`}
-          aria-pressed={operation === 'alquiler'}
-          onClick={() => setOperation('alquiler')}
-        >
-          Alquilar
-        </button>
+      <div
+        className="search-toggle search-toggle--slide"
+        data-active={operation}
+        role="group"
+        aria-label="Tipo de búsqueda"
+      >
+        {/* Relleno que se desliza bajo la opción elegida. */}
+        <span className="search-toggle-indicator" aria-hidden="true" />
+        {(
+          [
+            ['venta', 'Comprar'],
+            ['alquiler', 'Alquilar'],
+          ] as const
+        ).map(([value, label]) => {
+          const active = operation === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              className={`search-toggle-btn${active ? ' active' : ''}`}
+              aria-pressed={active}
+              onClick={() => setOperation(value)}
+            >
+              <span className="search-toggle-label">
+                <Check className="search-toggle-check" aria-hidden="true" strokeWidth={3} />
+                {label}
+              </span>
+            </button>
+          );
+        })}
       </div>
       <form className="search-form" id="searchForm" onSubmit={handleSubmit}>
         <div className="search-fields">

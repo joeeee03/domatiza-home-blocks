@@ -96,53 +96,97 @@
 }
 
 /* ---- 3. Comprar / Alquilar: control segmentado ---------------------
-   Una sola pieza. La opción elegida va rellena con el color principal,
-   letra blanca y un tilde: blanco sobre gris claro no alcanzaba para
-   darse cuenta de cuál estaba marcada. */
+   Una sola pieza gris con la opción elegida rellena con el color
+   principal, letra blanca y un tilde. En el buscador de la portada
+   (`.search-toggle--slide`) el relleno es una sola pieza que se desliza
+   de una opción a la otra; el tilde cuelga a la izquierda del texto sin
+   correrlo, así la palabra queda siempre en el mismo lugar. */
 .search-toggle {
+  position: relative;
   gap: 0;
   padding: 4px;
   background: var(--color-bg-alt);
-  border-radius: 10px;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-text-primary) 6%, transparent);
 }
 .search-toggle-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px var(--space-4);
   background: transparent;
-  border-radius: 7px;
+  border-radius: 9px;
   color: var(--color-text-secondary);
   font-weight: 600;
-  padding-block: 10px;
+  letter-spacing: 0.005em;
+  transition: color 220ms ease, background-color 220ms ease;
 }
 .search-toggle-btn:hover {
   color: var(--color-text-primary);
 }
-.search-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
-}
-.search-toggle-btn.active {
-  background: var(--color-primary-600);
-  color: #fff;
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-primary-900) 35%, transparent);
-}
+.search-toggle-btn.active,
 .search-toggle-btn.active:hover {
   color: #fff;
 }
-/* Tilde de la opción elegida (dibujado con CSS: no cambia el marcado). */
-.search-toggle-btn.active::before {
-  content: "";
-  width: 7px;
-  height: 12px;
-  margin-top: -3px;
-  border: solid currentColor;
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
-  flex-shrink: 0;
+/* Sin el relleno deslizante (esqueleto de carga, listado): la opción
+   elegida se rellena ella misma. */
+.search-toggle:not(.search-toggle--slide) .search-toggle-btn.active {
+  background: var(--color-primary-600);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-primary-900) 30%, transparent);
 }
 .search-toggle-btn.active:focus-visible {
   box-shadow: var(--shadow-focus-ring);
+}
+
+.search-toggle-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9px;
+  background: var(--color-primary-600);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-primary-900) 25%, transparent),
+    0 4px 10px -2px color-mix(in srgb, var(--color-primary-900) 30%, transparent);
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+.search-toggle[data-active="alquiler"] .search-toggle-indicator {
+  transform: translateX(100%);
+}
+
+.search-toggle-label {
+  position: relative;
+  display: inline-block;
+  line-height: 1.2;
+}
+.search-toggle-check {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.search-toggle-btn.active .search-toggle-check {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-toggle-indicator,
+  .search-toggle-btn,
+  .search-toggle-check {
+    transition: none;
+  }
 }
 
 /* Selects del buscador: flecha propia, borde fino, mismo alto que el botón. */
