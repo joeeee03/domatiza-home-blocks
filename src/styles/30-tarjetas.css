@@ -25,11 +25,15 @@
    pueda ir en un renglón.
 
    Medidas (todas en múltiplos de 4 px y con una sola proporción):
-     · Letra: escala de ×1,3 → ubicación y datos 13 px, título 17 px,
-       precio 22 px. Cada nivel se distingue del siguiente a simple vista
-       sin que ninguno grite.
-     · Altura de renglón en números enteros: precio 28, título 24 (1,4:
-       dos renglones cómodos de leer), ubicación y datos 18.
+     · Letra: escala de ×1,3 → ubicación 14 px, título 18 px, precio
+       24 px (los datos, 13, para que entren en un renglón). Cada nivel
+       se distingue del siguiente a simple vista sin que ninguno grite.
+       Referencia medida (dic. 2026): Engel & Völkers usa título 16,
+       precio 20 y ubicación 14; los portales (Zonaprop, Argenprop) van
+       más chicos (12-13) porque priorizan el precio. Una inmobiliaria
+       con pocas tarjetas le da más lugar al título.
+     · Altura de renglón en números enteros: precio 32, título 26 (1,45:
+       dos renglones cómodos de leer), ubicación 20, datos 18.
      · Aire interno: 20 px parejo en los cuatro lados (16 en celular y
        en tarjetas angostas). Entre bloques: precio→título 4, título→
        ubicación 4 (van juntos, es una sola idea), ubicación→datos 16
@@ -86,7 +90,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 28px;
+  min-height: 32px;
   margin-bottom: 4px;
 }
 .property-card .property-price {
@@ -95,8 +99,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: 24px;
+  line-height: 32px;
 }
 /* La moneda y el «/mes», más chicos: lo que se lee es el número. */
 /* En la letra de texto: chica, en la letra de títulos se vería borrosa. */
@@ -130,9 +134,9 @@
   overflow: hidden;
   margin: 0 0 4px;
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 26px;
   letter-spacing: -0.005em;
   /* Los títulos de la página llevan `text-wrap: balance` (renglones de
      largo parejo), y acá eso cortaba el primer renglón por la mitad de
@@ -145,8 +149,8 @@
   display: flex;
   min-width: 0;
   margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--color-text-secondary);
 }
 .property-card .property-meta span {
@@ -160,8 +164,8 @@
 }
 .property-card .property-meta svg {
   flex-shrink: 0;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Franja de datos: un renglón sobre un fondo suave, celdas centradas;
@@ -216,8 +220,14 @@
     --pc-pad: 16px;
   }
   .property-card .property-content h3 {
-    font-size: 16px;
-    line-height: 22px;
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .property-card .property-price {
+    font-size: 22px;
+  }
+  .property-card .property-meta {
+    font-size: 13px;
   }
   .property-card .property-specs {
     font-size: 12px;
@@ -296,9 +306,6 @@
 @media (max-width: 767px) {
   .property-card {
     --pc-pad: 16px;
-  }
-  .property-card .property-price {
-    font-size: 21px;
   }
 }
 @media (max-width: 374px) {
