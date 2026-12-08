@@ -2,9 +2,9 @@
  * Estilo del sitio público (columna `company_info.site_style`, se elige en ADMIN › Sitio web › Estilo).
  *
  *   · «moderno»: el de siempre. Esquinas redondeadas, sombras suaves, letra de títulos amable.
- *   · «clasico»: inmobiliaria de lujo sobria (Sotheby's, Christie's). Blanco y negro, esquinas rectas, líneas finas
- *     en vez de sombras, títulos en serif de alto contraste (Playfair Display), rótulos en mayúsculas espaciadas y
- *     fotos a sangre. Sin adornos de época: clásico de hoy, no antiguo.
+ *   · «clasico»: inmobiliaria de lujo sobria (Sotheby's, Christie's). Fondo piedra clara con paneles blancos rectos y
+ *     sombra corta, títulos en serif de alto contraste (Playfair Display), rótulos en mayúsculas espaciadas y fotos a
+ *     sangre. Sin adornos de época: clásico de hoy, no antiguo.
  *
  * El estilo NO cambia la estructura ni los textos: es una capa de CSS (`styles/31-estilo-clasico.css`) que se activa
  * con `data-estilo="clasico"` en `<html>` (sitio público) o en `.canvas-root` (lienzo del Editor de página). Los
@@ -32,7 +32,7 @@ export const SITE_STYLES: SiteStyle[] = [
     id: 'clasico',
     name: 'Clásico',
     description:
-      'Blanco y negro, títulos en serif, líneas finas y mucho aire, como las inmobiliarias de lujo internacionales.',
+      'Esquinas rectas, títulos en serif y paneles blancos sobre un fondo piedra, como las inmobiliarias de lujo internacionales.',
   },
 ];
 

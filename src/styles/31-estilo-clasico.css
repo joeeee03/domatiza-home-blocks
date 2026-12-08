@@ -1914,3 +1914,278 @@
     display: none;
   }
 }
+
+/* ===================================================================
+   27. CAPAS
+   Todo blanco con líneas no agrupa: no se ve qué va con qué. Igual que
+   el moderno, el sitio se arma en tres capas, en versión clásica:
+     1. Fondo: piedra muy clara (no blanco puro).
+     2. Paneles: blancos, rectos, con un borde casi invisible y una
+        sombra corta y suave. Son las tarjetas, el panel de filtros, la
+        tarjeta del agente, los formularios.
+     3. Bloques internos: un tinte cálido apenas más oscuro que el fondo
+        para agrupar dentro de un panel (precio, horario, franja de
+        datos, selector de opciones).
+   Los paneles «de control» (filtros, tarjeta del agente) llevan arriba
+   un filete de 3 px del color de la marca, como un membrete.
+   =================================================================== */
+:is(html, .canvas-root)[data-estilo='clasico'] {
+  --color-bg-page: #f7f6f3;
+  --color-bg-alt: #eeece7;
+  --cl-tint: #f3f1ec;
+  --cl-panel-border: rgba(23, 20, 15, 0.07);
+  --cl-panel-shadow: 0 1px 2px rgba(23, 20, 15, 0.04), 0 14px 30px -22px rgba(23, 20, 15, 0.3);
+  --cl-card-shadow: 0 2px 4px rgba(23, 20, 15, 0.04), 0 30px 50px -32px rgba(23, 20, 15, 0.42);
+  --cl-card-hover: rgba(23, 20, 15, 0.14);
+}
+
+/* ---- Paneles ---------------------------------------------------------- */
+[data-estilo='clasico'] :is(
+    .property-card,
+    .service-card,
+    .why-card,
+    .testimonial-card,
+    .blog-card,
+    .tool-card,
+    .tasar-card,
+    .tasar-sidebar-card,
+    .calculator-card,
+    .sidebar-contact-card,
+    .lf-sheet
+  ) {
+  border: 1px solid var(--cl-panel-border);
+  background: #fff;
+  box-shadow: var(--cl-panel-shadow);
+}
+[data-estilo='clasico'] :is(.property-card, .service-card, .why-card, .blog-card, .tool-card):hover {
+  border-color: var(--cl-card-hover);
+  box-shadow: var(--cl-card-shadow);
+}
+/* Membrete: los paneles con los que se actúa (filtrar, contactar). */
+[data-estilo='clasico'] :is(.sidebar-contact-card, .lf-sheet) {
+  border-top: 3px solid var(--cl-accent);
+}
+
+/* ---- Tarjeta de propiedad -------------------------------------------- */
+/* Franja de datos teñida, como en el moderno: los datos se leen como un
+   bloque, en celdas centradas separadas por una línea fina. */
+[data-estilo='clasico'] .property-card .property-specs {
+  justify-content: stretch;
+  margin-bottom: 14px;
+  padding: 11px 4px;
+  border-top: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .property-card .property-specs span,
+[data-estilo='clasico'] .property-card .property-specs span:first-child {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 8px;
+}
+[data-estilo='clasico'] .property-card .property-specs span + span {
+  border-left: 1px solid rgba(23, 20, 15, 0.1);
+}
+[data-estilo='clasico'] .property-card .property-price-row {
+  margin-bottom: 16px;
+}
+@container (max-width: 360px) {
+  [data-estilo='clasico'] .property-card .property-specs span,
+  [data-estilo='clasico'] .property-card .property-specs span:first-child,
+  [data-estilo='clasico'] .property-card .property-specs span:last-child {
+    padding: 0 5px;
+  }
+}
+
+/* ---- Panel de filtros -------------------------------------------------- */
+[data-estilo='clasico'] .lf-head {
+  border-bottom-color: var(--hairline);
+}
+/* Elegir una opción: riel teñido y la elegida llena en negro (en el
+   moderno, una pastilla blanca). Más claro que un subrayado. */
+[data-estilo='clasico'] .lf-segmented,
+[data-estilo='clasico'] .lf-section--type .lf-segmented,
+[data-estilo='clasico'] .lf-currency {
+  gap: 3px;
+  padding: 3px;
+  border-bottom: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] :is(.lf-segment, .lf-currency-btn) {
+  min-height: 36px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+[data-estilo='clasico'] .lf-currency-btn {
+  min-height: 28px;
+  font-size: 10px;
+}
+[data-estilo='clasico'] :is(.lf-segment, .lf-currency-btn):hover:not(.is-active) {
+  background: rgba(23, 20, 15, 0.05);
+}
+[data-estilo='clasico'] :is(.lf-segment, .lf-segmented--full .lf-segment, .lf-currency-btn).is-active {
+  background: var(--color-text-primary);
+  color: #fff;
+  box-shadow: none;
+}
+/* Tipos de propiedad: baldosas teñidas; la elegida, blanca con borde
+   negro y el ícono en el color de la marca. */
+[data-estilo='clasico'] .lf-type {
+  border: 1px solid transparent;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .lf-type:hover {
+  border-color: var(--cl-rule);
+}
+[data-estilo='clasico'] .lf-type.is-selected {
+  border-color: var(--color-text-primary);
+  background: #fff;
+}
+[data-estilo='clasico'] .lf-type.is-selected .lf-type-icon {
+  color: var(--cl-accent);
+}
+[data-estilo='clasico'] .lf-hint {
+  padding: 10px 12px;
+  border-left: 2px solid var(--cl-accent);
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .lf-section--type {
+  background: #faf9f6;
+  box-shadow: inset 2px 0 0 var(--cl-accent);
+}
+[data-estilo='clasico'] .lf-chip {
+  border-color: transparent;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .lf-chip:hover {
+  border-color: var(--cl-rule);
+}
+
+/* ---- Tarjeta del agente (ficha) -------------------------------------- */
+/* Tres bloques: el precio en una placa teñida, las acciones, y el
+   horario también teñido; el agente al pie. */
+[data-estilo='clasico'] .sidebar-price-reminder {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border-bottom: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .sidebar-price-reminder .property-badge {
+  background: #fff;
+}
+[data-estilo='clasico'] .sidebar-quick-info {
+  padding: 16px 18px;
+  border: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .sidebar-trust-note {
+  font-size: 12.5px;
+}
+[data-estilo='clasico'] .agent-info {
+  border-top-color: var(--hairline);
+}
+
+/* ---- Ficha: datos en baldosas blancas ---------------------------------- */
+[data-estilo='clasico'] .property-detail-section .property-detail-specs-grid {
+  gap: 10px;
+  border-top: 0;
+}
+[data-estilo='clasico'] .property-detail-section .spec-item {
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--cl-panel-border);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(23, 20, 15, 0.04);
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .property-detail-section .spec-item-icon svg {
+  width: 18px;
+  height: 18px;
+}
+[data-estilo='clasico'] .property-feature-chip {
+  border-color: var(--cl-panel-border);
+  box-shadow: 0 1px 2px rgba(23, 20, 15, 0.04);
+}
+[data-estilo='clasico'] .property-detail-action {
+  border-color: var(--cl-panel-border);
+  box-shadow: 0 1px 2px rgba(23, 20, 15, 0.05);
+}
+
+/* ---- Contacto: formulario y datos, cada uno en su panel ---------------- */
+[data-estilo='clasico'] :is(.contact-info, .contact-details) {
+  padding: 36px 36px 32px;
+  border: 1px solid var(--cl-panel-border);
+  background: #fff;
+  box-shadow: var(--cl-panel-shadow);
+}
+[data-estilo='clasico'] .contact-info {
+  border-top: 3px solid var(--cl-accent);
+}
+[data-estilo='clasico'] .contact-form {
+  max-width: none;
+}
+[data-estilo='clasico'] .detail-icon {
+  border: 0;
+  background: var(--cl-tint);
+}
+
+/* ---- Resto ------------------------------------------------------------- */
+[data-estilo='clasico'] :is(.tool-icon, .calc-card-icon, .property-feature-group-icon) {
+  border: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .tasar-mini-step-num {
+  border: 0;
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .testimonial-author {
+  border-top-color: var(--hairline);
+}
+
+@media (max-width: 767px) {
+  [data-estilo='clasico'] .property-detail-section .spec-item {
+    padding: 12px;
+  }
+  [data-estilo='clasico'] .property-detail-section .spec-item-icon {
+    width: 32px;
+    height: 32px;
+  }
+  [data-estilo='clasico'] :is(.contact-info, .contact-details) {
+    padding: 24px 20px;
+  }
+}
+
+/* Contacto sobre el fondo piedra, para que los dos paneles se despeguen. */
+[data-estilo='clasico'] .contact {
+  background-color: var(--color-bg-page);
+}
+/* Datos de la ficha: la etiqueta larga («Superficie total del terreno»)
+   no debe estirar la baldosa a tres líneas. */
+@media (min-width: 768px) and (max-width: 1439px) {
+  [data-estilo='clasico'] .property-detail-section .spec-item {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  [data-estilo='clasico'] .property-detail-section .spec-item-icon {
+    width: 32px;
+    height: 32px;
+  }
+  [data-estilo='clasico'] .property-detail-section .spec-item-label {
+    letter-spacing: 0.1em;
+  }
+}
+@media (max-width: 767px) {
+  [data-estilo='clasico'] .sidebar-contact-card {
+    padding: 24px 20px;
+  }
+  [data-estilo='clasico'] .sidebar-price-reminder {
+    padding: 16px 18px;
+  }
+}
