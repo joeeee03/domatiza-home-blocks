@@ -9,14 +9,17 @@
    último y define la tarjeta entera, igual en todos lados.
 
    Composición (de arriba hacia abajo, todo alineado al mismo borde):
-     1. Foto 3:2 con las etiquetas de operación y tipo.
+     1. Foto 16:10 con las etiquetas de operación y tipo.
      2. Precio (lo primero que se busca) y, a la derecha, «Destacada».
      3. Título: siempre el lugar de 2 renglones, aunque tenga uno solo,
         así la ubicación y los datos de las tarjetas vecinas quedan a la
         misma altura.
      4. Ubicación en un renglón.
-     5. Franja de datos (m², ambientes, dormitorios…): celdas iguales,
-        centradas, con ícono arriba y valor abajo, entre dos líneas finas.
+     5. Franja de datos (m², ambientes, dormitorios…) en un solo renglón:
+        celdas iguales, centradas, ícono al lado del valor, entre dos
+        líneas finas.
+   Compacta a propósito: aire justo entre bloques, nada apilado que
+   pueda ir en un renglón.
      6. Botones, siempre al pie.
 
    Los selectores llevan `.property-card` adelante para ganarle a las
@@ -24,17 +27,21 @@
    =================================================================== */
 
 .property-card {
-  --pc-pad: 20px;
+  --pc-pad: 18px;
   --pc-line: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
   display: flex;
   flex-direction: column;
   min-width: 0;
   text-align: left;
+  /* Los ajustes de tarjeta angosta dependen del ancho de la TARJETA, no
+     de la pantalla: una tarjeta del listado con la columna de filtros
+     al lado puede ser más angosta que una del inicio. */
+  container-type: inline-size;
 }
 
 /* ---- 1. Foto ---------------------------------------------------- */
 .property-card .property-image {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
 }
 .property-card .property-badges {
   --badge-inset: 12px;
@@ -55,7 +62,7 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  padding: var(--pc-pad);
+  padding: 14px var(--pc-pad) var(--pc-pad);
 }
 
 .property-card .property-price-row {
@@ -63,8 +70,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 30px;
-  margin-bottom: 6px;
+  min-height: 28px;
+  margin-bottom: 2px;
 }
 .property-card .property-price {
   min-width: 0;
@@ -72,8 +79,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 24px;
-  line-height: 1.2;
+  font-size: 22px;
+  line-height: 1.25;
 }
 .property-card .property-featured-tag {
   flex-shrink: 0;
@@ -91,18 +98,18 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  min-height: calc(1.35em * 2);
-  margin: 0 0 8px;
-  font-size: 17px;
-  line-height: 1.35;
+  min-height: calc(1.3em * 2);
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 .property-card .property-meta {
   display: flex;
   min-width: 0;
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 20px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--color-text-secondary);
 }
 .property-card .property-meta span {
@@ -120,15 +127,16 @@
   height: 15px;
 }
 
-/* Franja de datos: celdas del mismo ancho, centradas. */
+/* Franja de datos: un renglón, celdas centradas; cada una ocupa lo que
+   necesita su texto y reparte el resto (así «Gastronomía» no se corta
+   por ser más larga que «100 m²»). */
 .property-card .property-specs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: nowrap;
   gap: 0;
   overflow: visible;
-  margin: 0 0 var(--pc-pad);
-  padding: 12px 0;
+  margin: 0 0 14px;
+  padding: 9px 0;
   border-top: 1px solid var(--pc-line);
   border-bottom: 1px solid var(--pc-line);
   font-size: 13px;
@@ -137,10 +145,11 @@
 }
 .property-card .property-specs span {
   display: flex;
-  flex-direction: column;
+  flex: 1 1 auto;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
   padding: 0 4px;
   overflow: hidden;
@@ -153,15 +162,50 @@
   border-left: 1px solid var(--pc-line);
 }
 .property-card .property-specs .property-specs-icon {
-  width: 18px;
-  height: 18px;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
   color: var(--color-text-secondary);
+}
+/* Tarjeta angosta (listado con filtros al lado, celulares chicos) o con
+   5 datos: letra e íconos un punto más chicos para que todo entre en el
+   renglón. */
+@container (max-width: 360px) {
+  .property-card .property-specs {
+    font-size: 12px;
+  }
+  .property-card .property-specs span {
+    gap: 4px;
+    padding: 0 3px;
+  }
+  .property-card .property-specs .property-specs-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+.property-card .property-specs:has(> span:nth-child(5)) {
+  font-size: 12px;
+}
+.property-card .property-specs:has(> span:nth-child(5)) span {
+  gap: 4px;
+  padding: 0 2px;
+}
+.property-card .property-specs:has(> span:nth-child(5)) .property-specs-icon {
+  width: 14px;
+  height: 14px;
 }
 
 .property-card .property-actions {
   display: flex;
   gap: var(--space-2);
   margin-top: auto;
+}
+.property-card .property-actions .btn {
+  height: 42px;
+}
+.property-card .property-actions .btn-whatsapp {
+  flex: 0 0 42px;
+  width: 42px;
 }
 
 /* Flechas de la foto: más chicas, que no tapen la casa. */
@@ -181,13 +225,12 @@
     --pc-pad: 16px;
   }
   .property-card .property-price {
-    font-size: 22px;
+    font-size: 21px;
   }
   /* Una sola columna: no hay tarjeta vecina con la que alinear, así que
      el título no reserva el segundo renglón (quedaría un hueco). */
   .property-card .property-content h3 {
     min-height: 0;
-    font-size: 16px;
   }
 }
 @media (max-width: 374px) {
