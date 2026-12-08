@@ -2479,3 +2479,269 @@
 [data-estilo='clasico'] .blog-card h3 {
   font-size: 24px;
 }
+
+/* ===================================================================
+   30. COHERENCIA FINA
+   Segunda auditoría (botones, campos, íconos, bordes, sombras y medidas
+   de las 14 páginas). Tres reglas más para que no quede nada suelto:
+     · Dos colores y nada más: el de la marca y el negro del texto. El
+       verde de WhatsApp y el dorado de la paleta (estrellas, brillo del
+       llamado final) quedaban como un tercer y cuarto color; el ícono
+       de WhatsApp alcanza para reconocerlo.
+     · Tres espaciados de mayúsculas: 0.26em antetítulos, 0.18em botones
+       y menú, 0.16em rótulos (etiquetas, migas, pie, monedas).
+     · Retratos con marco recto: testimonios igual que el agente.
+   =================================================================== */
+
+/* ---- WhatsApp: en negro, como los demás botones llenos ------------------ */
+[data-estilo='clasico'] .btn.btn-whatsapp,
+[data-estilo='clasico'] .btn.btn-whatsapp:active {
+  border: 1px solid var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #fff;
+}
+[data-estilo='clasico'] .btn.btn-whatsapp:hover {
+  border-color: color-mix(in srgb, var(--color-text-primary) 82%, #fff);
+  background: color-mix(in srgb, var(--color-text-primary) 82%, #fff);
+  color: #fff;
+}
+/* En el menú del celular ya está «Tasá tu propiedad» en negro arriba:
+   WhatsApp va de línea, igual que «Llamar» al lado. */
+[data-estilo='clasico'] .mobile-nav .btn.btn-whatsapp,
+[data-estilo='clasico'] .mobile-nav .btn.btn-whatsapp:active {
+  border-color: var(--color-text-primary);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .mobile-nav .btn.btn-whatsapp:hover {
+  background: var(--color-text-primary);
+  color: #fff;
+}
+/* El llamado final sigue con sus dos botones blancos (fondo oscuro). */
+[data-estilo='clasico'] .final-cta .btn.btn-whatsapp,
+[data-estilo='clasico'] .final-cta .btn.btn-whatsapp:active {
+  border-color: #fff;
+  background: #fff;
+  color: #111;
+}
+[data-estilo='clasico'] .final-cta .btn.btn-whatsapp:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+}
+/* Tarjeta: el botoncito cuadrado con el ícono en negro. */
+[data-estilo='clasico'] .property-card .property-actions .btn.btn-whatsapp {
+  border-color: var(--cl-rule);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .property-card .property-actions .btn.btn-whatsapp:hover {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #fff;
+}
+/* Botón flotante: cuadrado negro, sin saltito al pasar el mouse. */
+[data-estilo='clasico'] .whatsapp-float {
+  width: 54px;
+  height: 54px;
+  border-radius: 0 !important;
+  background: var(--color-text-primary);
+  box-shadow: 0 1px 2px rgba(23, 20, 15, 0.12), 0 16px 32px -18px rgba(23, 20, 15, 0.6);
+  animation: none;
+}
+[data-estilo='clasico'] .whatsapp-float:hover,
+[data-estilo='clasico'] .whatsapp-float:active {
+  transform: none;
+  background: color-mix(in srgb, var(--color-text-primary) 82%, #fff);
+}
+[data-estilo='clasico'] .whatsapp-float:focus-visible {
+  outline: 1px solid var(--color-text-primary);
+}
+[data-estilo='clasico'] .whatsapp-float svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---- Sin dorado: estrellas y sello del agente con el color de la marca --- */
+:is(html, .canvas-root)[data-estilo='clasico'] {
+  --cl-star: var(--cl-accent);
+}
+[data-estilo='clasico'] .testimonial-rating {
+  gap: 3px;
+}
+[data-estilo='clasico'] .star-filled {
+  width: 14px;
+  height: 14px;
+  color: var(--cl-accent);
+}
+[data-estilo='clasico'] .star-empty {
+  width: 14px;
+  height: 14px;
+  color: var(--cl-rule);
+}
+/* El sello de «verificado» trae el verde escrito en el componente. */
+[data-estilo='clasico'] .agent-info-name svg {
+  color: var(--cl-accent) !important;
+}
+/* Llamado final: negro liso con un brillo blanco apenas arriba. */
+[data-estilo='clasico'] .final-cta > .container {
+  background:
+    radial-gradient(70% 120% at 50% -10%, color-mix(in srgb, #fff 8%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--color-primary-600), var(--color-primary-900));
+}
+
+/* ---- Retratos con marco recto (como el del agente) ----------------------- */
+[data-estilo='clasico'] .author-avatar,
+[data-estilo='clasico'] .testimonial-card:hover .author-avatar {
+  width: 50px;
+  height: 56px;
+  padding: 3px;
+  border: 1px solid var(--cl-rule);
+  border-radius: 0 !important;
+  background: #fff;
+  box-shadow: none;
+}
+
+/* ---- Casilla «Acepto la Política…»: es una frase, no un rótulo ---------- */
+[data-estilo='clasico'] .form-group .checkbox-label,
+[data-estilo='clasico'] .checkbox-group .checkbox-label,
+[data-estilo='clasico'] .checkbox-group .checkbox-text {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+[data-estilo='clasico'] .checkbox-group .checkbox-text a {
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+/* ---- Tres espaciados de mayúsculas ---------------------------------------- */
+/* Botones y menú: 0.18em. */
+[data-estilo='clasico'] :is(.search-toggle-btn, .search-toggle-label, .calc-btn-ghost, .btn-tertiary) {
+  letter-spacing: 0.18em;
+}
+/* Rótulos: 0.16em. */
+[data-estilo='clasico'] .page-hero .breadcrumb-list,
+[data-estilo='clasico'] .footer h3,
+[data-estilo='clasico'] .footer-section h3,
+[data-estilo='clasico'] .calculator-result h2,
+[data-estilo='clasico'] .tasar-sidebar h3,
+[data-estilo='clasico'] .coverage li,
+[data-estilo='clasico'] :is(.lf-segment, .lf-currency-btn) {
+  letter-spacing: 0.16em;
+}
+[data-estilo='clasico'] .property-card .property-badges :is(.property-badge, .property-type-badge),
+[data-estilo='clasico'] .property-detail-section .property-badge.property-detail-badge,
+[data-estilo='clasico'] .sidebar-contact-card .property-badge {
+  letter-spacing: 0.16em;
+}
+/* La moneda chiquita al lado del precio: el mismo rótulo en tarjeta y ficha. */
+[data-estilo='clasico'] :is(.property-price-currency, .property-detail-price-currency) {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+/* ---- Títulos grandes: el mismo apretado en todas las páginas ------------ */
+[data-estilo='clasico'] .page-hero :is(h1, h2:not(.sr-only), .hero-title-full),
+[data-estilo='clasico'] .final-cta h2,
+[data-estilo='clasico'] .article-hero-media .article-title {
+  letter-spacing: -0.01em;
+}
+[data-estilo='clasico'] .final-cta h2 {
+  line-height: 1.12;
+}
+
+/* ---- Tarjetas: una medida por tipo -------------------------------------- */
+/* Herramientas: 24 px en la home y en /herramientas (antes 24 y 28). */
+[data-estilo='clasico'] .tool-card :is(h2, h3) {
+  font-size: 24px;
+  line-height: 1.25;
+}
+/* Bajada de las notas: 15 px, como el resto de las tarjetas. */
+[data-estilo='clasico'] .blog-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+/* Títulos de los paneles para completar: 24 px normal. */
+[data-estilo='clasico'] .sidebar-contact-card h3 {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* ---- Opciones elegibles: teñidas, la elegida en negro (como los filtros) -- */
+[data-estilo='clasico'] .calc-chip {
+  border-color: transparent;
+  background: var(--cl-tint);
+  color: var(--color-text-primary);
+  font-size: 13.5px;
+}
+[data-estilo='clasico'] .calc-chip:hover {
+  border-color: var(--color-text-primary);
+  background: var(--cl-tint);
+}
+[data-estilo='clasico'] .calc-chip[aria-pressed='true'],
+[data-estilo='clasico'] .calc-chip[aria-pressed='true']:hover {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #fff;
+}
+
+/* ---- Compartir: blancos con filete, como los de la ficha ----------------- */
+[data-estilo='clasico'] .share-btn {
+  border: 1px solid var(--cl-panel-border);
+  background: #fff;
+  color: var(--color-text-primary);
+  box-shadow: 0 1px 2px rgba(23, 20, 15, 0.05);
+}
+[data-estilo='clasico'] .share-btn:hover {
+  border-color: var(--cl-accent);
+  background: #fff;
+  color: var(--cl-accent);
+}
+
+/* ---- Pasos de Tasar: el aro del color del panel, no gris ---------------- */
+[data-estilo='clasico'] .tasar-progress-dot {
+  box-shadow: 0 0 0 4px #fff;
+}
+
+/* ---- Filetes: todos con la misma línea ---------------------------------- */
+[data-estilo='clasico'] .trust-bar {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ---- Enlaces dentro de texto: subrayado fino del color de la marca ------ */
+[data-estilo='clasico'] :is(.article-body, .legal-content, .calculator-info, .calculator-crosslink, .calc-hint, .property-description) a:not(.btn) {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--cl-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+[data-estilo='clasico'] :is(.article-body, .legal-content, .calculator-info, .calculator-crosslink, .calc-hint, .property-description) a:not(.btn):hover {
+  color: var(--cl-accent);
+}
+
+/* ---- Pie: una sola medida y un solo gris para todo el texto ------------- */
+[data-estilo='clasico'] .footer :is(.footer-nav a, .footer-legal a, .footer-contact a, .footer-address, .footer-brand p) {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+}
+[data-estilo='clasico'] .footer .footer-hours {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.58);
+}
+[data-estilo='clasico'] .footer :is(.footer-nav a, .footer-legal a, .footer-contact a):hover {
+  color: #fff;
+}
+
+/* ---- Ritmo vertical: las calculadoras cierran como las demás secciones -- */
+@media (min-width: 1024px) {
+  [data-estilo='clasico'] .calculator-section {
+    padding-bottom: 96px;
+  }
+}
