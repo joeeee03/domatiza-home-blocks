@@ -388,3 +388,23 @@
   height: 2px;
   opacity: 0.8;
 }
+
+/* ---- Tarjetas de propiedades: ancho tope --------------------------
+   En una pantalla grande cada tarjeta de «Propiedades destacadas» medía
+   480 px (en el listado, unos 370): se veían infladas y distintas. Con
+   este tope miden lo mismo en todas las páginas y quedan centradas,
+   sean 1, 2 o 3. Va después de 23-responsive.css, que fija el ancho
+   por columna; acá sólo se le pone techo. */
+.properties-grid.properties-grid--featured > .property-card {
+  max-width: min(100%, var(--property-card-max, 400px));
+}
+@media (min-width: 768px) {
+  .properties-grid.properties-grid--featured > .property-card {
+    max-width: min(calc(50% - var(--space-8) / 2), var(--property-card-max, 400px));
+  }
+}
+@media (min-width: 1024px) {
+  .properties-grid.properties-grid--featured > .property-card {
+    max-width: min(calc(33.333% - var(--space-8) * 2 / 3), var(--property-card-max, 400px));
+  }
+}
