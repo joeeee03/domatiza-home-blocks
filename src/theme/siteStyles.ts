@@ -1,0 +1,45 @@
+/**
+ * Estilo del sitio público (columna `company_info.site_style`, se elige en ADMIN › Sitio web › Estilo).
+ *
+ *   · «moderno»: el de siempre. Esquinas redondeadas, sombras suaves, letra de títulos amable.
+ *   · «clasico»: inmobiliaria tradicional premium. Esquinas rectas, líneas finas en vez de sombras, títulos con una
+ *     serif de alto contraste (Cormorant Garamond) y rótulos en mayúsculas espaciadas.
+ *
+ * El estilo NO cambia la estructura ni los textos: es una capa de CSS (`styles/31-estilo-clasico.css`) que se activa
+ * con `data-estilo="clasico"` en `<html>` (sitio público) o en `.canvas-root` (lienzo del Editor de página). Los
+ * colores siguen saliendo de la paleta elegida.
+ */
+export type SiteStyleId = 'moderno' | 'clasico';
+
+export interface SiteStyle {
+  id: SiteStyleId;
+  name: string;
+  description: string;
+}
+
+export const DEFAULT_SITE_STYLE: SiteStyleId = 'moderno';
+
+const MODERNO: SiteStyle = {
+  id: 'moderno',
+  name: 'Moderno',
+  description: 'Esquinas redondeadas, sombras suaves y una letra de títulos amable. Cercano y actual.',
+};
+
+export const SITE_STYLES: SiteStyle[] = [
+  MODERNO,
+  {
+    id: 'clasico',
+    name: 'Clásico',
+    description:
+      'Esquinas rectas, líneas finas y títulos con serif elegante, como las inmobiliarias tradicionales de alta gama.',
+  },
+];
+
+export function isValidSiteStyleId(value: unknown): value is SiteStyleId {
+  return value === 'moderno' || value === 'clasico';
+}
+
+export function getSiteStyle(value: unknown): SiteStyle {
+  const id = isValidSiteStyleId(value) ? value : DEFAULT_SITE_STYLE;
+  return SITE_STYLES.find((s) => s.id === id) ?? MODERNO;
+}

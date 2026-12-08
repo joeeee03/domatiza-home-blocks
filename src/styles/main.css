@@ -93,6 +93,7 @@
 
 /* Tarjeta de propiedad: un solo diseño para inicio, listado y ficha (ver su encabezado). */
 @import url('30-tarjetas.css');
+@import url('31-estilo-clasico.css');
 
 /* Overlay del editor inline (Editable.tsx) — sólo clases nuevas
    (`.hb-editable-*`), nunca toca ni redefine ninguna clase de las 11
