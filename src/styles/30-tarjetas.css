@@ -8,9 +8,10 @@
    cambiaba, etc.) y por eso nunca se veían iguales. Este archivo va
    último y define la tarjeta entera, igual en todos lados.
 
-   Composición (de arriba hacia abajo, todo alineado al mismo borde):
-     1. Foto 16:10 con las etiquetas de operación y tipo.
-     2. Precio (lo primero que se busca) y, a la derecha, «Destacada».
+   Composición (de arriba hacia abajo, TODO centrado sobre el mismo eje):
+     1. Foto 16:10 con las etiquetas de operación y tipo (arriba a la
+        izquierda) y «Destacada» (arriba a la derecha).
+     2. Precio (lo primero que se busca).
      3. Título (hasta 2 renglones) en la letra de texto, firme y nítida.
      4. Ubicación en un renglón.
      5. Franja de datos (m², ambientes, dormitorios…) en un solo renglón,
@@ -24,6 +25,12 @@
    Compacta a propósito: aire justo entre bloques, nada apilado que
    pueda ir en un renglón.
 
+   ¿Por qué centrado? La franja de datos y los botones ocupan todo el
+   ancho y sus contenidos van centrados; con el precio y el título
+   pegados a la izquierda la tarjeta mezclaba dos alineaciones y el
+   texto se sentía corrido. Lo que más desordena una tarjeta es mezclar;
+   con todo sobre el eje del medio se lee como una sola pieza.
+
    Los selectores llevan `.property-card` adelante para ganarle a las
    reglas sueltas de los archivos anteriores sin depender del orden.
    =================================================================== */
@@ -32,8 +39,9 @@
   --pc-pad: 18px;
   display: flex;
   flex-direction: column;
+  position: relative;
   min-width: 0;
-  text-align: left;
+  text-align: center;
   /* Apenas despegada del fondo gris aun sin pasar el mouse. */
   box-shadow:
     0 1px 2px color-mix(in srgb, var(--color-text-primary) 5%, transparent),
@@ -73,7 +81,7 @@
 .property-card .property-price-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--space-2);
   min-height: 28px;
   margin-bottom: 2px;
@@ -101,9 +109,17 @@
   font-weight: 600;
   color: var(--color-text-secondary);
 }
+/* «Destacada» sobre la foto, arriba a la derecha (a la izquierda ya
+   están Venta/Alquiler y el tipo): deja al precio solo en el centro. */
 .property-card .property-featured-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
   flex-shrink: 0;
   align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   gap: 4px;
   padding: 4px 10px 4px 8px;
   border-radius: var(--radius-full);
@@ -123,11 +139,14 @@
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
   color: var(--color-text-primary);
 }
 
 .property-card .property-meta {
   display: flex;
+  justify-content: center;
   min-width: 0;
   margin: 0 0 14px;
   font-size: 13px;
