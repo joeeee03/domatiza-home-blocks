@@ -973,7 +973,10 @@
 @media (max-width: 767px) {
   /* Título de la portada contenido en el celular (antes salía de 40 px en muchos renglones). */
   :is(html, .canvas-root)[data-estilo='clasico'] {
-    --text-hero: clamp(2rem, 1.45rem + 2.4vw, 2.25rem); /* 32 → 36 */
+    --text-hero: clamp(2.1rem, 1.6rem + 2.4vw, 2.4rem); /* 34 → 38: Playfair se ve más chica que Jakarta al mismo tamaño */
+  }
+  [data-estilo='clasico'] .hero h1 {
+    line-height: 1.12;
   }
   [data-estilo='clasico'] .hero-subtitle {
     font-size: 16px;
