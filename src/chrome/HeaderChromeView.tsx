@@ -143,7 +143,7 @@ export function HeaderChromeView({ companyInfo, Link, Image }: HeaderChromeViewP
 
       {isCanvas && (
         <span className="hb-chrome-badge" aria-hidden="true">
-          No editable acá — se edita en Configuración → Empresa
+          No editable acá — se edita en el menú: Configuración → Empresa
         </span>
       )}
     </header>

@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import type { HostLinkComponent } from '../host/hostTypes';
 import { SearchFormView, type SearchFormOption } from './SearchFormView';
 import { EditableText, EditableImageArea } from '../editor/Editable';
+import { FitHeadline } from './FitHeadline';
 
 export interface HeroViewProps {
   title: string;
@@ -45,16 +46,19 @@ export function HeroView({ title, subtitle, imageUrl, Link, propertyTypes, locat
         style={
           imageUrl
             ? {
-                // Velo neutro (casi negro, con un toque del color de la paleta) en vez de teñir la foto de verde: la
-                // foto conserva sus colores y el texto se lee igual. Más oscuro al pie, donde va el buscador.
-                background: `linear-gradient(180deg, color-mix(in srgb, var(--hero-scrim) 58%, transparent) 0%, color-mix(in srgb, var(--hero-scrim) 46%, transparent) 40%, color-mix(in srgb, var(--hero-scrim) 62%, transparent) 75%, color-mix(in srgb, var(--hero-scrim) 80%, transparent) 100%), url('${imageUrl}') center/cover no-repeat`,
+                // Velo del color oscuro de la paleta sobre la foto: la foto queda de fondo, sin robarle protagonismo al
+                // título y al buscador. Más cubierto al pie, donde va el buscador.
+                background: `linear-gradient(180deg, color-mix(in srgb, var(--hero-scrim) 72%, transparent) 0%, color-mix(in srgb, var(--hero-scrim) 64%, transparent) 40%, color-mix(in srgb, var(--hero-scrim) 74%, transparent) 75%, color-mix(in srgb, var(--hero-scrim) 88%, transparent) 100%), url('${imageUrl}') center/cover no-repeat`,
               }
             : undefined
         }
       />
       <div className="container">
         <div className="hero-content">
-          <EditableText as="h1" fieldPath="hero.title" label="Título" value={title} placeholder="Título del banner" />
+          {/* En PC el título se ajusta para que su renglón más largo mida lo mismo que la tarjeta del buscador. */}
+          <FitHeadline>
+            <EditableText as="h1" fieldPath="hero.title" label="Título" value={title} placeholder="Título del banner" />
+          </FitHeadline>
           <EditableText
             as="p"
             className="hero-subtitle"

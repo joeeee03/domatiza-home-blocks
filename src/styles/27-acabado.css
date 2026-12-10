@@ -408,3 +408,19 @@
     max-width: min(calc(33.333% - var(--space-8) * 2 / 3), var(--property-card-max, 400px));
   }
 }
+
+/* Comprar / Alquilar: que se note que se puede elegir, sin gritar. La opción que no está elegida se oscurece y toma
+   un fondo apenas insinuado al pasar el mouse; al tocarla, el fondo se marca un poco más. */
+.search-toggle-btn {
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+@media (hover: hover) {
+  .search-toggle-btn:not(.active):hover {
+    color: var(--color-text-primary);
+    background: color-mix(in srgb, var(--color-text-primary) 4%, transparent);
+  }
+}
+.search-toggle-btn:not(.active):active {
+  background: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+}

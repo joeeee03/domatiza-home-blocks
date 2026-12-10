@@ -29,8 +29,9 @@
   --card-radius: 16px;
   --hairline: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
 
-  /* Velo de las fotos del banner: casi negro con un toque de la paleta. */
-  --hero-scrim: color-mix(in srgb, var(--color-primary-900) 40%, #05080a);
+  /* Velo de las fotos del banner: el color oscuro de la paleta (con algo de negro para que el texto blanco se lea
+     siempre), así la foto toma el tono del sitio en vez de resaltar por su cuenta. */
+  --hero-scrim: color-mix(in srgb, var(--color-primary-900) 65%, #05080a);
 }
 
 /* ---- 1. Texto ------------------------------------------------------ */
@@ -340,5 +341,61 @@ blockquote {
 @media (prefers-reduced-motion: reduce) {
   .btn-spinner {
     animation-duration: 2.4s;
+  }
+}
+
+/* ---- Letras de cada estilo y el nombre de la inmobiliaria ----------- */
+/* Moderno: títulos, precios y el nombre en Plus Jakarta Sans, una sans geométrica actual (antes Bitter, una letra con
+   serifas que lo hacía ver más antiguo que moderno). El texto corrido sigue en Inter. `:is(html, .canvas-root)` con
+   `:not()` pesa más que `:root`, así gana sobre la variable que define cada sitio. Si la fuente no está cargada, cae a
+   Inter: sigue siendo moderno. */
+:is(html, .canvas-root):not([data-estilo='clasico']) {
+  --font-display: var(--font-jakarta, 'Plus Jakarta Sans'), var(--font-inter, 'Inter'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:is(html, .canvas-root):not([data-estilo='clasico']) :is(h1, h2, h3, h4) {
+  letter-spacing: -0.025em;
+}
+/* Títulos en 700: en 800 se veían pesados de más. */
+:is(html, .canvas-root):not([data-estilo='clasico']) .hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+:is(html, .canvas-root):not([data-estilo='clasico']) .section-header h2 {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+/* El nombre en letras, como un logotipo: pesado y con el interletrado cerrado. */
+:is(html, .canvas-root):not([data-estilo='clasico']) :is(.logo-text, .footer-logo-text) {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ---- Banner: tamaño del título --------------------------------------- */
+/* PC (Moderno): el título ocupa el mismo ancho que la tarjeta del buscador (900 px) y el tamaño está pensado para que
+   sus renglones la llenen: con un título como «Encontrá tu próxima propiedad en …» quedan dos renglones parejos del
+   ancho de la tarjeta, en vez de tres cortos. */
+:is(html, .canvas-root):not([data-estilo='clasico']) {
+  --text-hero: clamp(2.75rem, 1.4rem + 2.6vw, 3.5rem); /* 44 → 56 */
+}
+/* Celular: antes la variable de arriba pisaba los 28–32 px pensados para pantallas chicas y el título salía en seis
+   renglones gigantes. Ahora queda contenido y el buscador asoma sin tener que deslizar tanto. */
+@media (max-width: 767px) {
+  :is(html, .canvas-root):not([data-estilo='clasico']) {
+    --text-hero: clamp(1.75rem, 1.2rem + 2.4vw, 2rem); /* 28 → 32 */
+  }
+  .hero h1 {
+    line-height: 1.1;
+    margin-bottom: var(--space-3);
+  }
+  .hero .hero-subtitle {
+    font-size: 15.5px;
+    line-height: 1.5;
+    margin-bottom: var(--space-6);
+  }
+  .hero .search-box {
+    margin-bottom: var(--space-4);
+  }
+  .hero-cta {
+    margin-top: var(--space-4);
   }
 }

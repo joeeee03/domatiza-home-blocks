@@ -32,7 +32,7 @@
    variables ganan sin depender del orden de las hojas. */
 :is(html, .canvas-root)[data-estilo='clasico'] {
   --font-display: var(--font-playfair, 'Playfair Display'), 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --cl-brand-font: var(--font-bitter, 'Bitter'), Georgia, 'Times New Roman', serif;
+  --cl-brand-font: var(--font-playfair, 'Playfair Display'), 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   /* Blanco de verdad y un gris piedra muy suave para las franjas alternas. */
   --color-bg-page: #ffffff;
@@ -124,9 +124,12 @@
 [data-estilo='clasico'] ::selection {
   background: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
 }
-/* El nombre de la inmobiliaria escrito en letras es marca: no cambia. */
+/* El nombre de la inmobiliaria escrito en letras va con la letra de los títulos del estilo (Playfair), fino y apenas
+   espaciado, como las marcas de las inmobiliarias de lujo. */
 [data-estilo='clasico'] :is(.logo-text, .footer-logo-text) {
   font-family: var(--cl-brand-font);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 /* Antetítulo: rótulo fino y espaciado, sin las rayas del moderno. */
@@ -964,6 +967,10 @@
 
 /* ---- 18. Celular ------------------------------------------------------ */
 @media (max-width: 767px) {
+  /* Título de la portada contenido en el celular (antes salía de 40 px en muchos renglones). */
+  :is(html, .canvas-root)[data-estilo='clasico'] {
+    --text-hero: clamp(2rem, 1.45rem + 2.4vw, 2.25rem); /* 32 → 36 */
+  }
   [data-estilo='clasico'] .hero-subtitle {
     font-size: 16px;
   }
@@ -2744,4 +2751,67 @@
   [data-estilo='clasico'] .calculator-section {
     padding-bottom: 96px;
   }
+}
+
+/* Comprar / Alquilar en Clásico: dos palabras sobre una línea no parecían elegibles. La que no está elegida tiene más
+   contraste y, al pasar el mouse, se oscurece y dibuja desde el centro una línea fina del color de la marca: el mismo
+   gesto que hace al elegirla, insinuado. Sin fondos, como el resto del estilo. */
+[data-estilo='clasico'] .search-toggle-btn {
+  border-radius: 0;
+  color: color-mix(in srgb, var(--color-text-primary) 62%, transparent);
+  transition: color 220ms ease;
+}
+[data-estilo='clasico'] .search-toggle-btn.active {
+  color: var(--color-text-primary);
+}
+[data-estilo='clasico'] .search-toggle-btn:not(.active)::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -1px;
+  height: 1px;
+  background: var(--cl-accent);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 220ms ease;
+}
+@media (hover: hover) {
+  [data-estilo='clasico'] .search-toggle-btn:not(.active):hover {
+    color: var(--color-text-primary);
+    background: transparent;
+  }
+  [data-estilo='clasico'] .search-toggle-btn:not(.active):hover::after {
+    transform: scaleX(1);
+    opacity: 0.7;
+  }
+}
+[data-estilo='clasico'] .search-toggle-btn:not(.active):active {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-estilo='clasico'] .search-toggle-btn:not(.active)::after { transition: none; }
+}
+
+/* ---- Trazo de los títulos ---------------------------------------------- */
+/* Playfair en 400 quedaba muy finita: sobre la foto de la portada se perdía y
+   en las secciones se leía débil al lado de Moderno. En 600 tiene cuerpo y se
+   lee firme sin perder lo elegante; los textos corridos siguen en 400. */
+[data-estilo='clasico'] :is(h1, h2, h3, h4),
+[data-estilo='clasico'] :is(
+    .hero h1,
+    .section-header h2,
+    .service-card h3,
+    .blog-card h3,
+    .final-cta h2,
+    .page-hero:not(.page-hero--slim) :is(h1, h2:not(.sr-only)),
+    .lf-head-title,
+    .property-detail-title-row h1,
+    .property-feature-group-header h3,
+    .sidebar-contact-card h3,
+    .calculator-card .calc-card-header h2,
+    .article-hero-media .article-title,
+    :is(.article-body, .legal-content, .calculator-info) :is(h2, h3)
+  ) {
+  font-weight: 600;
 }

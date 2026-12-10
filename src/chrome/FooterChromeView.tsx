@@ -100,7 +100,7 @@ export function FooterChromeView({ companyInfo, Link, Image }: FooterChromeViewP
     <footer className="footer">
       {isCanvas && (
         <span className="hb-chrome-badge" aria-hidden="true">
-          No editable acá — se edita en Configuración → Empresa
+          No editable acá — se edita en el menú: Configuración → Empresa
         </span>
       )}
       <div className="container">
