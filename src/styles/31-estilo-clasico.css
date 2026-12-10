@@ -310,6 +310,10 @@
 [data-estilo='clasico'] .search-toggle-check {
   display: none;
 }
+/* Sin tilde, el texto no se corre: queda centrado. */
+[data-estilo='clasico'] .search-toggle-btn.active .search-toggle-label {
+  transform: none;
+}
 [data-estilo='clasico'] .search-select {
   border: 0;
   border-bottom: 1px solid var(--cl-rule);
