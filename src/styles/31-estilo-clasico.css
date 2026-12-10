@@ -2815,3 +2815,150 @@
   ) {
   font-weight: 600;
 }
+/* ---- Legibilidad ------------------------------------------------------ */
+/* Clásico no tiene que costar leerlo. Antes casi todo lo chico iba en
+   mayúsculas de 10-12 px con mucho espacio entre letras: frases enteras (la
+   franja de confianza, las zonas, «¿Vas a vender?») y etiquetas de formularios
+   se leían con esfuerzo, sobre todo en el celular. Tres reglas:
+   1. Frases y datos (lo que se lee de corrido): en minúsculas normales y a
+      tamaño de lectura.
+   2. Rótulos cortos (botones, pestañas, categorías): siguen en mayúsculas, que
+      es lo que da el aire clásico, pero más grandes y con menos espacio entre
+      letras.
+   3. Textos claros sobre fondo oscuro: con más contraste. */
+
+/* 1. Frases y datos */
+[data-estilo='clasico'] :is(
+    .trust-item,
+    .coverage-list li,
+    .hero-cta-link,
+    .property-card .property-meta,
+    .property-detail-location,
+    .author-name,
+    .agent-info .agent-info-role,
+    .article-hero-media .article-meta-item,
+    .page-hero .breadcrumb-list,
+    .map-link,
+    .lf-count,
+    .lf-sort select,
+    .tasar-progress-label
+  ) {
+  text-transform: none;
+  letter-spacing: 0.005em;
+}
+[data-estilo='clasico'] :is(.trust-item, .coverage-list li, .author-name, .property-detail-location) {
+  font-size: 15px;
+}
+[data-estilo='clasico'] .hero-cta-link {
+  font-size: 15.5px;
+}
+[data-estilo='clasico'] :is(
+    .property-card .property-meta,
+    .agent-info .agent-info-role,
+    .article-hero-media .article-meta-item,
+    .map-link,
+    .lf-count,
+    .lf-sort select
+  ) {
+  font-size: 14px;
+}
+[data-estilo='clasico'] :is(.page-hero .breadcrumb-list, .tasar-progress-label) {
+  font-size: 13.5px;
+}
+/* Etiquetas de formularios: se leen antes de escribir, tienen que ser claras. */
+[data-estilo='clasico'] :is(
+    .form-group label:not(.checkbox-label, .sr-only),
+    .lf-field-label,
+    .calc-field label
+  ) {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 2. Rótulos cortos: mayúsculas, pero legibles */
+[data-estilo='clasico'] :is(
+    .btn,
+    .btn-search,
+    .dropdown-toggle,
+    .search-toggle-btn,
+    .property-tab-btn,
+    .blog-filter-btn,
+    :is(.lf-segment, .lf-currency-btn),
+    :is(.lf-more, .lf-foot-reset),
+    .lf-open,
+    .btn-tertiary,
+    .calc-btn-ghost,
+    .blog-link
+  ) {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+[data-estilo='clasico'] .mobile-nav-sublink {
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+}
+[data-estilo='clasico'] :is(
+    .section-eyebrow,
+    .blog-category,
+    .detail-content h3,
+    .tasar-sidebar-card h3,
+    .calculator-result h2,
+    .article-share > span,
+    .property-detail-section .spec-item-label,
+    .quick-info-item strong
+  ) {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+}
+[data-estilo='clasico'] .footer h3,
+[data-estilo='clasico'] .footer-section h3 {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.86);
+}
+/* Etiquetas sobre la foto de las propiedades y las notas. */
+[data-estilo='clasico'] :is(
+    .property-badge,
+    .property-type-badge,
+    .property-detail-badge,
+    .article-hero-badge,
+    .property-card .property-featured-tag,
+    .sidebar-price-reminder .property-badge
+  ) {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+}
+[data-estilo='clasico'] .property-card .property-badges :is(.property-badge, .property-type-badge),
+[data-estilo='clasico'] .property-detail-section .property-badge.property-detail-badge,
+[data-estilo='clasico'] .sidebar-contact-card .property-badge {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+}
+[data-estilo='clasico'] :is(.property-price-currency, .property-detail-price-currency),
+[data-estilo='clasico'] .property-card .property-price-currency {
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+}
+[data-estilo='clasico'] .property-card :is(.property-meta, .property-specs) span {
+  font-size: 14px;
+}
+[data-estilo='clasico'] .search-toggle-label {
+  letter-spacing: 0.1em;
+}
+[data-estilo='clasico'] .header-utils .btn {
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+}
+
+/* 3. Contraste sobre fondo oscuro */
+[data-estilo='clasico'] .hero-cta-question {
+  color: rgba(255, 255, 255, 0.9);
+}
+[data-estilo='clasico'] .footer :is(.footer-nav a, .footer-legal a, .footer-contact a, .footer-address, .footer-brand p) {
+  color: rgba(255, 255, 255, 0.82);
+}
+[data-estilo='clasico'] .footer .footer-hours {
+  color: rgba(255, 255, 255, 0.74);
+}
