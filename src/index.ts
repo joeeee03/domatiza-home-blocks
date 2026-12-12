@@ -31,6 +31,7 @@ export * from './editor/Editable';
 export * from './icons/resolveIcon';
 export * from './lib/whatsappLink';
 export * from './lib/placeholders';
+export * from './lib/sitePreview';
 export * from './views/HeroView';
 export * from './views/SearchFormView';
 export * from './views/TrustBarView';

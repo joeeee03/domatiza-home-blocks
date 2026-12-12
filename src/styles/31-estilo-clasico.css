@@ -124,11 +124,12 @@
 [data-estilo='clasico'] ::selection {
   background: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
 }
-/* El nombre de la inmobiliaria escrito en letras va con la letra de los títulos del estilo (Playfair), fino y apenas
-   espaciado, como las marcas de las inmobiliarias de lujo. */
+/* El nombre de la inmobiliaria escrito en letras va con la letra de los títulos del estilo (Playfair), apenas espaciado,
+   como las marcas de las inmobiliarias de lujo. En 700: es la marca, tiene que pesar más que los títulos (600) y no
+   perderse al lado del logo (en 500 se veía flojo, como un texto cualquiera). */
 [data-estilo='clasico'] :is(.logo-text, .footer-logo-text) {
   font-family: var(--cl-brand-font);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
